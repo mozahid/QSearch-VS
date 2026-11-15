@@ -53,11 +53,11 @@ public partial class RPara1 : ContentPage, IQueryAttributable
             para_info = await dB.GetParaInfo(para_no);
             current_chapter_number = para_info.surah_list.First().chapter_number;
             surahs = await dB.GetSurahByParaNumber(para_no, current_chapter_number);
-            btnNextSurah.Text= para_info.surah_list.Where(_s => _s.chapter_number == (current_chapter_number + 1)).FirstOrDefault()?.chapter_name_arabic;
+            lblNextSurah.Text= para_info.surah_list.Where(_s => _s.chapter_number == (current_chapter_number + 1)).FirstOrDefault()?.chapter_name_arabic;
             if (current_chapter_number == para_info.surah_list.Max(_s => _s.chapter_number))
             {
                 btnNextSurah.IsEnabled = false;
-                btnNextSurah.Text = "";
+                lblNextSurah.Text = "";
             }
             else
             {
@@ -365,59 +365,6 @@ public partial class RPara1 : ContentPage, IQueryAttributable
         progress.HideProgress();
     }
     /// <summary>
-    /// back surah 
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void btnBackSurah_Clicked(object sender, EventArgs e)
-    {
-        if (current_chapter_number > para_info.surah_list.Min(_s => _s.chapter_number))
-        {
-         
-         btnNextSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == current_chapter_number).chapter_name_arabic;
-         current_chapter_number--;
-         if (current_chapter_number == para_info.surah_list.Min(_s => _s.chapter_number))
-            {
-                btnBackSurah.IsEnabled = false;
-                btnBackSurah.Text = "";
-            }
-            else
-            {
-                btnBackSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == (current_chapter_number - 1)).chapter_name_arabic;  
-            }
-         surahs = await dB.GetSurahByParaNumber(para_no, current_chapter_number);
-         btnNextSurah.IsEnabled = true;
-         await RefreshSurah();
-        }
-        else btnBackSurah.IsEnabled =false;
-    }
-    /// <summary>
-    /// next surah in the para
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void btnNextSurah_Clicked(object sender, EventArgs e)
-    {
-        if (current_chapter_number < para_info.surah_list.Max(_s => _s.chapter_number))
-        {
-         btnBackSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == current_chapter_number).chapter_name_arabic;   
-         btnBackSurah.IsEnabled = true;
-         current_chapter_number++;
-         if (current_chapter_number == para_info.surah_list.Max(_s => _s.chapter_number))
-            {
-                btnNextSurah.IsEnabled = false;
-                btnNextSurah.Text = "";
-            }
-            else
-            {
-                btnNextSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == (current_chapter_number + 1)).chapter_name_arabic;
-            }
-            surahs = await dB.GetSurahByParaNumber(para_no, current_chapter_number);
-            await RefreshSurah();
-        }
-        else btnNextSurah.IsEnabled = false;
-    }
-    /// <summary>
     /// refresh and loads next or back surah
     /// </summary>
     /// <returns></returns>
@@ -461,5 +408,58 @@ public partial class RPara1 : ContentPage, IQueryAttributable
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.fontSize));
             }
         }  
+    }
+    /// <summary>
+    /// back button tapped event handler to navigate back to the previous page in the navigation stack.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
+    {
+        if (current_chapter_number > para_info.surah_list.Min(_s => _s.chapter_number))
+        {
+         
+         lblNextSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == current_chapter_number).chapter_name_arabic;
+         current_chapter_number--;
+         if (current_chapter_number == para_info.surah_list.Min(_s => _s.chapter_number))
+            {
+                btnBackSurah.IsEnabled = false;
+                lblBackSurah.Text = "";
+            }
+            else
+            {
+                lblBackSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == (current_chapter_number - 1)).chapter_name_arabic;  
+            }
+         surahs = await dB.GetSurahByParaNumber(para_no, current_chapter_number);
+         btnNextSurah.IsEnabled = true;
+         await RefreshSurah();
+        }
+        else btnBackSurah.IsEnabled = false;
+    }
+    /// <summary>
+    /// next surah tapped event handler to navigate to the next surah in the para.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void TapGestureRecognizer_Tapped1(object sender, TappedEventArgs e)
+    {
+        if (current_chapter_number < para_info.surah_list.Max(_s => _s.chapter_number))
+        {
+         lblBackSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == current_chapter_number).chapter_name_arabic;   
+         btnBackSurah.IsEnabled = true;
+         current_chapter_number++;
+         if (current_chapter_number == para_info.surah_list.Max(_s => _s.chapter_number))
+            {
+                btnNextSurah.IsEnabled = false;
+                lblNextSurah.Text = "";
+            }
+            else
+            {
+                lblNextSurah.Text = para_info.surah_list.Find(_s => _s.chapter_number == (current_chapter_number + 1)).chapter_name_arabic;
+            }
+            surahs = await dB.GetSurahByParaNumber(para_no, current_chapter_number);
+            await RefreshSurah();
+        }
+        else btnNextSurah.IsEnabled = false;
     }
 }

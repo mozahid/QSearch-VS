@@ -28,22 +28,32 @@
                         HorizontalOptions="Center"
                         VerticalOptions="Start"
                         Grid.Row="0">
-                        <ImageButton x:Name="btnOption"
-                            Source="miscopt.png"
-                            HeightRequest="48"
-                            WidthRequest="48"
-                            BorderColor="Silver"
-                            BackgroundColor="White"
-                            BorderWidth="2"
-                            Aspect="AspectFit"
-                            Clicked="btnOption_Clicked">
-                            <ImageButton.Shadow>
-                                <Shadow Brush="Gray"
-                                    Offset="20,20"
-                                    Radius="40"
-                                    Opacity="0.8" />
-                            </ImageButton.Shadow>
-                        </ImageButton>    
+                    <Grid WidthRequest="40"
+                            HeightRequest="40"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <ImageButton x:Name="btnOption"
+                                        Padding="0"
+                                        BackgroundColor="White"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Fill"
+                                        Clicked="btnOption_Clicked">
+                                <ImageButton.Shadow>
+                                    <Shadow Brush="Gray"
+                                            Offset="20,20"
+                                            Radius="40"
+                                            Opacity="0.8" />
+                                </ImageButton.Shadow>
+                            </ImageButton>
+                            <Image x:Name="imgOption"
+                                Source="miscopt.png"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                InputTransparent="True" />
+                        </Grid> 
                         <ImageButton x:Name="btnLine" BackgroundColor="PaleGoldenrod" Clicked="btnLine_Clicked">
                             <ImageButton.Source>
                                 <FontImageSource
@@ -442,47 +452,62 @@
             <Grid
                 Grid.Row="3" 
                 HeightRequest="40"
+                ColumnSpacing="5"
                 HorizontalOptions="Center">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="150" />
-                    <ColumnDefinition Width="150" />
-                </Grid.ColumnDefinitions>
-                <Button
-                    x:Name="btnBackSurah"
-                    FontSize="16"
-                    TextColor="White"
-                    BackgroundColor="SkyBlue"
-                    FontAttributes="Bold"
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="100" />
+                </Grid.ColumnDefinitions>                  
+                <HorizontalStackLayout 
                     Grid.Column="0"
-                    Margin="0,0,5,0"
-                    Clicked="btnBackSurah_Clicked"
-                    >
-                    <Button.ImageSource>
-                        <FontImageSource
-                            FontFamily="MaterialIconsOutlined-Regular"
-                            Glyph="&#xe5e0;"
-                            Color="White"
-                            Size="28"
-                        />
-                    </Button.ImageSource>
-                </Button>
-                <Button
-                    x:Name="btnNextSurah"
-                    FontSize="16"
-                    TextColor="White"
+                    x:Name="btnBackSurah" 
                     BackgroundColor="SkyBlue"
-                    FontAttributes="Bold"
-                    Grid.Column="1"
-                    Clicked="btnNextSurah_Clicked"
-                    >
-                    <Button.ImageSource>
-                        <FontImageSource
-                            FontFamily="MaterialIconsOutlined-Regular"
-                            Glyph="&#xe5e1;"
-                            Size="28"
-                            />
-                    </Button.ImageSource>
-                </Button>
+                    WidthRequest="100"
+                    Spacing="8">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Image>
+                        <Image.Source>
+                            <FontImageSource
+                                FontFamily="MaterialIconsOutlined-Regular"
+                                Glyph="&#xe5e0;"
+                                Color="White"
+                                Size="28" />
+                        </Image.Source>
+                    </Image>
+                    <Label x:Name="lblBackSurah" 
+                           TextColor="White" 
+                           VerticalOptions="Center"
+                           FontSize="Medium"
+                           Text="" />
+                </HorizontalStackLayout>           
+                <Grid Grid.Column="1"
+                    x:Name="btnNextSurah"
+                    BackgroundColor="SkyBlue"
+                    WidthRequest="100"
+                    ColumnDefinitions="*,Auto,Auto"
+                    ColumnSpacing="8">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped1"/>
+                    </Grid.GestureRecognizers>
+
+                    <Label Grid.Column="1"
+                        x:Name="lblNextSurah"
+                        TextColor="White"
+                        VerticalOptions="Center"
+                        FontSize="Medium" />
+
+                    <Image Grid.Column="2" VerticalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                                FontFamily="MaterialIconsOutlined-Regular"
+                                Glyph="&#xe5e1;"
+                                Color="White"
+                                Size="28" />
+                        </Image.Source>
+                    </Image>
+                </Grid>
             </Grid>
         </Grid>
 </ContentPage>

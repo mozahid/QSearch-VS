@@ -26,22 +26,32 @@
         <FlexLayout 
                 HorizontalOptions="Center"
                 Grid.Row="0">
-                <ImageButton x:Name="btnOption"
-                    Source="miscopt.png"
-                    HeightRequest="48"
-                    WidthRequest="48"
-                    BorderColor="Silver"
-                    BackgroundColor="White"
-                    BorderWidth="2"
-                    Aspect="AspectFit"
-                    Clicked="btnOption_Clicked">
-                    <ImageButton.Shadow>
-                        <Shadow Brush="Gray"
-                            Offset="20,20"
-                            Radius="40"
-                            Opacity="0.8" />
-                    </ImageButton.Shadow>
-                </ImageButton>               
+                <Grid WidthRequest="40"
+                      HeightRequest="40"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center">
+                    <ImageButton x:Name="btnOption"
+                                 Padding="0"
+                                 BackgroundColor="White"
+                                 HorizontalOptions="Fill"
+                                 VerticalOptions="Fill"
+                                 Clicked="btnOption_Clicked">
+                        <ImageButton.Shadow>
+                            <Shadow Brush="Gray"
+                                    Offset="20,20"
+                                    Radius="40"
+                                    Opacity="0.8" />
+                        </ImageButton.Shadow>
+                    </ImageButton>
+                    <Image x:Name="imgOption"
+                           Source="miscopt.png"
+                           WidthRequest="40"
+                           HeightRequest="40"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           InputTransparent="True" />
+                </Grid>
                 <ImageButton x:Name="btnLine" BackgroundColor="PaleGoldenrod" Clicked="btnLine_Clicked">
                     <ImageButton.Source>
                         <FontImageSource
