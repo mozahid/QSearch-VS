@@ -41,14 +41,28 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
             width * density);
 
         // RTL paragraph
-        var layout = new global::Android.Text.StaticLayout(
-            new Java.Lang.String(text),
-            paint,
-            widthPx,
-            global::Android.Text.Layout.Alignment.AlignNormal,
-            1.0f,
-            0f,
-            false);
+        global::Android.Text.StaticLayout layout;
+        if (OperatingSystem.IsAndroidVersionAtLeast(28))
+        {
+            var javaText = new Java.Lang.String(text);
+            layout = global::Android.Text.StaticLayout.Builder
+                .Obtain(javaText, 0, text.Length, paint, widthPx)
+                .SetAlignment(global::Android.Text.Layout.Alignment.AlignNormal)
+                .SetLineSpacing(0f, 1f)
+                .SetIncludePad(false)
+                .Build();
+        }
+        else
+        {
+            layout = new global::Android.Text.StaticLayout(
+                new Java.Lang.String(text),
+                paint,
+                widthPx,
+                global::Android.Text.Layout.Alignment.AlignNormal,
+                1.0f,
+                0f,
+                false);
+        }
 
         int lineCount = layout.LineCount;
 

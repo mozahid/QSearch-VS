@@ -20,10 +20,10 @@
 		<ApplicationIdGuid>739d3cd0-12fe-4bd6-8400-216055e3842d</ApplicationIdGuid>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>6.8.2</ApplicationDisplayVersion>
-		<ApplicationVersion>26.0.4</ApplicationVersion>
+		<ApplicationDisplayVersion>7.0.0</ApplicationDisplayVersion>
+		<ApplicationVersion>27.0.0</ApplicationVersion>
 		<!-- Android Only-->
-		<AndroidVersionCode>46</AndroidVersionCode>
+		<AndroidVersionCode>47</AndroidVersionCode>
 		<UseMaterial3>true</UseMaterial3>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
@@ -134,8 +134,14 @@
 		<PackageReference Include="Sentry.Maui" Version="5.16.2" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.10" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.10" />
-		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
-		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+		<!-- for non encrypted databases -->
+		<!-- <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" /> -->
+		<!-- for encrypted databases -->
+		<PackageReference Include="sqlite-net-sqlcipher" Version="1.9.172" />
+		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
+		<PackageReference Include="SQLitePCLRaw.provider.internal" Version="3.0.5" />
+
 	</ItemGroup>
 
 	<ItemGroup>
