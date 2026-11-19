@@ -301,7 +301,7 @@
                     </DataTemplate>
                 </CollectionView.GroupHeaderTemplate>
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="local:ReciteSurah">
+                    <DataTemplate >
                         <Border Background="White"
                                 Stroke="LightGray"
                                 StrokeThickness="1"

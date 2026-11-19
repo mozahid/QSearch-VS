@@ -12,13 +12,13 @@ namespace QSearch
             if (QDB is not null)
                 return;
             QDB = new SQLiteAsyncConnection(DBConstants.DatabasePath, DBConstants.Flags);
-            var options = new SQLiteConnectionString(DBConstants.DatabasePath, true, "MoZee", preKeyAction: c => 
-                {
-                    c.Execute("PRAGMA cipher_compatibility = 4");
-                    c.Execute("PRAGMA cipher_page_size = 4096");
-                }
-            );
-            QDB = new SQLiteAsyncConnection(options);
+            // var options = new SQLiteConnectionString(DBConstants.DatabasePath, true, "MoZee", preKeyAction: c => 
+            //     {
+            //         c.Execute("PRAGMA cipher_compatibility = 4");
+            //         c.Execute("PRAGMA cipher_page_size = 4096");
+            //     }
+            // );
+            // QDB = new SQLiteAsyncConnection(options);
         }
         /// <summary>
         ///  re-init the DB connection
@@ -30,13 +30,13 @@ namespace QSearch
                 return QDB;
 
             QDB = new SQLiteAsyncConnection(DBConstants.DatabasePath, DBConstants.Flags);
-            var options = new SQLiteConnectionString(DBConstants.DatabasePath, true, "MoZee", preKeyAction: c => 
-                {
-                    c.Execute("PRAGMA cipher_compatibility = 4");
-                    c.Execute("PRAGMA cipher_page_size = 4096");
-                }
-            );
-            QDB = new SQLiteAsyncConnection(options);
+            // var options = new SQLiteConnectionString(DBConstants.DatabasePath, true, "MoZee", preKeyAction: c => 
+            //     {
+            //         c.Execute("PRAGMA cipher_compatibility = 4");
+            //         c.Execute("PRAGMA cipher_page_size = 4096");
+            //     }
+            // );
+            // QDB = new SQLiteAsyncConnection(options);
             return QDB;
         }
         /// <summary>

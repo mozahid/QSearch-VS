@@ -17,7 +17,7 @@
         </ToolbarItem.IconImageSource>
       </ToolbarItem>
       </ContentPage.ToolbarItems>
-        <Grid>
+        <Grid RowSpacing="3">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -133,8 +133,7 @@
             <Grid 
                 x:Name="grdHeader"
                 Grid.Row="1"
-                HorizontalOptions="Fill"
-                Margin="0,0,0,3">
+                HorizontalOptions="Fill">
                 <Grid.RowDefinitions>
                     <RowDefinition />
                     <RowDefinition Height="*" />
@@ -231,7 +230,8 @@
                     HorizontalOptions="End"
                     Grid.Row="2"
                     Grid.Column="2"
-                    Padding="0,0,5,5">
+                    Padding="0,0,5,5"
+                    Margin="0,0,0,1">
                         <Label.FormattedText>
                             <FormattedString>
                                 <Span Text="Surah/Para lines - " FontSize="Micro" />
@@ -273,7 +273,7 @@
                         </DataTemplate>
                     </CollectionView.GroupHeaderTemplate>
                     <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="local:ReciteSurah">
+                        <DataTemplate>
                             <Border Background="White"
                                     Stroke="LightGray"
                                     StrokeThickness="1"
@@ -480,6 +480,7 @@
                            TextColor="White" 
                            VerticalOptions="Center"
                            FontSize="Medium"
+                           FontFamily="IndoPak"
                            Text="" />
                 </HorizontalStackLayout>           
                 <Grid Grid.Column="1"
@@ -496,7 +497,9 @@
                         x:Name="lblNextSurah"
                         TextColor="White"
                         VerticalOptions="Center"
-                        FontSize="Medium" />
+                        HorizontalOptions="End"
+                        FontSize="Medium"
+                        FontFamily="IndoPak" />
 
                     <Image Grid.Column="2" VerticalOptions="Center">
                         <Image.Source>

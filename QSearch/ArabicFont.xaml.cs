@@ -38,7 +38,6 @@ public partial class ArabicFont : ContentPage
         {
             option = ""
         };
-
     }
     /// <summary>
     /// initialize 
@@ -49,6 +48,8 @@ public partial class ArabicFont : ContentPage
 #if ANDROID
         if (Platform.CurrentActivity.CurrentFocus != null)
             Platform.CurrentActivity.HideKeyboard(Platform.CurrentActivity.CurrentFocus);
+#else
+    layout.HeightRequest = 625;
 #endif
     }
     protected override async void OnDisappearing()

@@ -61,7 +61,9 @@
                     Value="{StaticResource ArabicFontRadioTemplate}" />
         </Style>
     </ContentPage.Resources>
-        <VerticalStackLayout BackgroundColor="White" HeightRequest="550" >
+        <VerticalStackLayout x:Name="layout"
+                             BackgroundColor="White" 
+                             HeightRequest="550" >
                     <Label 
                         Text="Arabic Fonts"
                             FontSize="20"
