@@ -246,7 +246,9 @@ namespace QSearch
                     word_count += 1;
             object[] p = new object[1 + word_count];
             word_count = 0;
-            string query = "SELECT verses.*, QSearch.verse_english, QSearch.english_ref,QSearch.verse_urdu,QSearch.urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number WHERE verses.number in ";
+            string query = "SELECT verses.*, class_arabic, class_english, QSearch.verse_english, QSearch.english_ref,QSearch.verse_urdu,QSearch.urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number ";
+            query += "inner join verse_stat on verses.chapter_number = verse_stat.chapter_number ";
+            query += "WHERE verses.number in ";
             query += "(SELECT number from QSearch WHERE verse_english match ? ";
             for (int i = 0; i < srch.Length; i++)
             {
@@ -277,7 +279,9 @@ namespace QSearch
             {
                 case "Single":
                         p[0] = "";
-                        query = "SELECT verses.*, verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on verses.number = QSearch.number WHERE QSearch.verse_arabic_clean match ? ";
+                        query = "SELECT verses.*, class_arabic, class_english, verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on verses.number = QSearch.number  ";
+                        query += "inner join verse_stat on verses.chapter_number = verse_stat.chapter_number ";
+                        query += "WHERE QSearch.verse_arabic_clean match ? ";
                         for (int i=0; i < srch.Length; i++)
                             p[0] += srch[i] + " "; 
                         break;
@@ -285,7 +289,9 @@ namespace QSearch
                         // if search for all words in a multiple words ////
                         p = new object[srch.Length];
                         p[0] = "";
-                        query = "SELECT verses.*, verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number WHERE verses.number in (SELECT number FROM QSearch WHERE  ";
+                        query = "SELECT verses.*, class_arabic, class_english,verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number  ";
+                        query += "inner join verse_stat on verses.chapter_number = verse_stat.chapter_number ";
+                        query += "WHERE verses.number in (SELECT number FROM QSearch WHERE ";
                         for (int i=0; i < srch.Length; i++)
                         {
                             query += "verse_arabic_clean match ? ";
@@ -312,7 +318,9 @@ namespace QSearch
             //  search FTS //
             object[] p = new object[1];
             p[0] = "";
-            string query = "SELECT verses.*, verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number WHERE verses.number in (SELECT number FROM QSearch WHERE verse_urdu match ?) ";
+            string query = "SELECT verses.*, class_arabic, class_english,verse_english, verse_arabic_clean, english_ref,verse_urdu,urdu_ref FROM verses inner join QSearch on CAST(QSearch.number AS INTEGER) = verses.number ";
+            query += "inner join verse_stat on verses.chapter_number = verse_stat.chapter_number ";
+            query += "WHERE verses.number in (SELECT number FROM QSearch WHERE verse_urdu match ?)";
             for (int i=0; i < srch.Length; i++)
                 p[0] += srch[i] + " "; 
             List<Verse> rset = await QDB.QueryAsync<Verse>(query, p);

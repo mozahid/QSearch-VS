@@ -4,7 +4,7 @@ namespace QSearch;
 
 public partial class ArabicFont : ContentPage
 {
-    TaskCompletionSource<OptionsData> _taskCompletionSource;
+    readonly TaskCompletionSource<OptionsData> _taskCompletionSource;
     public Task<OptionsData> PopupDismissedTask => _taskCompletionSource.Task;
     public OptionsData ReturnValue { get; set; }
     string _font = string.Empty;
@@ -49,7 +49,8 @@ public partial class ArabicFont : ContentPage
         if (Platform.CurrentActivity.CurrentFocus != null)
             Platform.CurrentActivity.HideKeyboard(Platform.CurrentActivity.CurrentFocus);
 #else
-    layout.HeightRequest = 625;
+    var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
+    layout.HeightRequest = screenHeight * 0.60;
 #endif
     }
     protected override async void OnDisappearing()

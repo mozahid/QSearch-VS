@@ -49,8 +49,10 @@ public partial class OptionGoto : ContentPage
     }
     private async void lstSurah_SelectionChanged1(object sender, SelectionChangedEventArgs e)
     {
+#pragma warning disable CA1826 // Do not use Enumerable methods on indexable collections
         selectedSurah = e.CurrentSelection.FirstOrDefault() as Surah;
-		verse_count = await dB.GetSurahVerseCount(selectedSurah.chapter_number);
+#pragma warning restore CA1826 // Do not use Enumerable methods on indexable collections
+        verse_count = await dB.GetSurahVerseCount(selectedSurah.chapter_number);
 		chapterTo.Text =  verse_count.ToString();
         selectedChapter = selectedSurah.chapter_number;
         srchChapter.Unfocus();

@@ -62,7 +62,7 @@
                                         SelectionMode="Single"
                                         DescendantAdded="lstSurah_DescendantAdded"
                                         SelectionChanged="lstSurah_SelectionChanged1"
-                                        >
+                                        x:DataType="{x:Null}">
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate>                                       
                                             <Grid Padding="5">

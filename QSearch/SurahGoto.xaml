@@ -114,6 +114,7 @@
             </FlexLayout>
             <Grid 
                 x:Name="grdHeader"
+                x:DataType="{x:Null}"
                 Grid.Row="1"
                 HorizontalOptions="Fill">
                 <Grid.RowDefinitions>
@@ -234,7 +235,8 @@
                         Margin="3"
                         IsGrouped="True"
                         RemainingItemsThreshold="2"
-                        VerticalScrollBarVisibility="Always" >
+                        VerticalScrollBarVisibility="Always"
+                        x:DataType="{x:Null}" >
                         <CollectionView.GroupHeaderTemplate>
                           <DataTemplate>
                                 <Grid

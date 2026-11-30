@@ -60,6 +60,14 @@ public partial class App : Application
                 Application.Current.Quit();
             }
         }
+        else if (DeviceInfo.Current.Platform == DevicePlatform.MacCatalyst)
+        {
+            if (!OperatingSystem.IsMacCatalystVersionAtLeast(26))
+            {
+                await Application.Current.Windows[0].Page.DisplayAlertAsync("Q-Search", "macOS 26 or later devices are supported only!", "Ok");
+                Application.Current.Quit();
+            }
+        }
     }
     /// <summary>
     ///  copy sqlite to app data directory
