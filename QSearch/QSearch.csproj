@@ -180,7 +180,7 @@
 	  <Folder Include="Resources\AppIcon\" />
 	</ItemGroup>
 	<ItemGroup>
-	  <BundleResource Include="Resources\Fonts\Tahoma.ttf" />
+	  <!-- <BundleResource Include="Resources\Fonts\Tahoma.ttf" /> -->
 	  <BundleResource Include="Resources\Fonts\MaterialIcons-Regular.ttf" />
 	  <BundleResource Include="Resources\Fonts\MaterialIconsOutlined-Regular.otf" />
 	  <BundleResource Include="Resources\AppIcon\appicon.svg" />

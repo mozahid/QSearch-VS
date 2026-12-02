@@ -62,8 +62,7 @@
         </Style>
     </ContentPage.Resources>
         <VerticalStackLayout x:Name="layout"
-                             BackgroundColor="White" 
-                             HeightRequest="550" >
+                             BackgroundColor="White"  >
                     <Label 
                         Text="Arabic Fonts"
                             FontSize="20"

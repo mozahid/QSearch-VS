@@ -76,7 +76,7 @@ public partial class RPara1 : ContentPage, IQueryAttributable
         base.OnAppearing();
         var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
         lstView.IsVisible = true;
-        lstView.HeightRequest = screenHeight - 300;
+        lstView.HeightRequest = screenHeight - 330;
     }
     /// <summary>
     /// line by line

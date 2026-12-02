@@ -45,11 +45,14 @@ public partial class ArabicFont : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
 #if ANDROID
         if (Platform.CurrentActivity.CurrentFocus != null)
             Platform.CurrentActivity.HideKeyboard(Platform.CurrentActivity.CurrentFocus);
+    layout.HeightRequest = 525;
+#elif IOS
+    layout.HeightRequest = screenHeight * 0.75;
 #else
-    var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
     layout.HeightRequest = screenHeight * 0.60;
 #endif
     }

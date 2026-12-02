@@ -17,119 +17,119 @@
         </ToolbarItem.IconImageSource>
       </ToolbarItem>
       </ContentPage.ToolbarItems>
-        <Grid RowSpacing="3">
+        <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-                 <FlexLayout 
+            <FlexLayout 
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                Grid.Row="0">
+            <Grid WidthRequest="40"
+                    HeightRequest="40"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <ImageButton x:Name="btnOption"
+                                Padding="0"
+                                BackgroundColor="White"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Fill"
+                                Clicked="btnOption_Clicked">
+                        <ImageButton.Shadow>
+                            <Shadow Brush="Gray"
+                                    Offset="20,20"
+                                    Radius="40"
+                                    Opacity="0.8" />
+                        </ImageButton.Shadow>
+                    </ImageButton>
+                    <Image x:Name="imgOption"
+                        Source="miscopt.png"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        Aspect="AspectFit"
                         HorizontalOptions="Center"
-                        VerticalOptions="Start"
-                        Grid.Row="0">
-                    <Grid WidthRequest="40"
-                            HeightRequest="40"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center">
-                            <ImageButton x:Name="btnOption"
-                                        Padding="0"
-                                        BackgroundColor="White"
-                                        HorizontalOptions="Fill"
-                                        VerticalOptions="Fill"
-                                        Clicked="btnOption_Clicked">
-                                <ImageButton.Shadow>
-                                    <Shadow Brush="Gray"
-                                            Offset="20,20"
-                                            Radius="40"
-                                            Opacity="0.8" />
-                                </ImageButton.Shadow>
-                            </ImageButton>
-                            <Image x:Name="imgOption"
-                                Source="miscopt.png"
-                                WidthRequest="40"
-                                HeightRequest="40"
-                                Aspect="AspectFit"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"
-                                InputTransparent="True" />
-                        </Grid> 
-                        <ImageButton x:Name="btnLine" BackgroundColor="PaleGoldenrod" Clicked="btnLine_Clicked">
-                            <ImageButton.Source>
+                        VerticalOptions="Center"
+                        InputTransparent="True" />
+                </Grid> 
+                <ImageButton x:Name="btnLine" BackgroundColor="PaleGoldenrod" Clicked="btnLine_Clicked">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            FontFamily="MaterialIconsOutlined-Regular"
+                            Color="Black"
+                            Glyph="&#xe8ee;"
+                            Size="20" />
+                    </ImageButton.Source>
+                    <ImageButton.Shadow>
+                        <Shadow Brush="Gray"
+                            Offset="20,20"
+                            Radius="40"
+                            Opacity="0.8" />
+                    </ImageButton.Shadow>
+                </ImageButton>
+                <ImageButton x:Name="showTranslation"
+                    BackgroundColor="LightGreen"
+                    ToolTipProperties.Text="Show translation" Clicked="showTranslation_Clicked">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            FontFamily="MaterialIconsOutlined-Regular"
+                            Color="Black"
+                            Glyph="&#xe894;"
+                            Size="20"
+                        /> 
+                    </ImageButton.Source>
+                    <ImageButton.Shadow>
+                        <Shadow Brush="Gray"
+                            Offset="20,20"
+                            Radius="40"
+                            Opacity="0.8" />
+                    </ImageButton.Shadow>
+                </ImageButton>
+                <ImageButton x:Name="btnFont" BackgroundColor="OliveDrab" Clicked="btnFont_Clicked">
+                    <ImageButton.Source>
+                            <FontImageSource
+                            FontFamily="MaterialIconsOutlined-Regular"
+                            Glyph="&#xe167;"
+                            Size="20" />
+                    </ImageButton.Source>
+                    <ImageButton.Shadow>
+                        <Shadow Brush="Gray"
+                            Offset="20,20"
+                            Radius="40"
+                            Opacity="0.8" />
+                    </ImageButton.Shadow>
+                </ImageButton>
+                <ImageButton x:Name="btnBack" BackgroundColor="LightSkyBlue" Clicked="btnBack_Clicked">
+                        <ImageButton.Source>
                                 <FontImageSource
-                                    FontFamily="MaterialIconsOutlined-Regular"
-                                    Color="Black"
-                                    Glyph="&#xe8ee;"
-                                    Size="20" />
-                            </ImageButton.Source>
-                            <ImageButton.Shadow>
-                                <Shadow Brush="Gray"
-                                    Offset="20,20"
-                                    Radius="40"
-                                    Opacity="0.8" />
-                            </ImageButton.Shadow>
-                        </ImageButton>
-                        <ImageButton x:Name="showTranslation"
-                            BackgroundColor="LightGreen"
-                            ToolTipProperties.Text="Show translation" Clicked="showTranslation_Clicked">
-                            <ImageButton.Source>
-                                <FontImageSource
-                                    FontFamily="MaterialIconsOutlined-Regular"
-                                    Color="Black"
-                                    Glyph="&#xe894;"
-                                    Size="20"
-                                /> 
-                            </ImageButton.Source>
-                            <ImageButton.Shadow>
-                                <Shadow Brush="Gray"
-                                    Offset="20,20"
-                                    Radius="40"
-                                    Opacity="0.8" />
-                            </ImageButton.Shadow>
-                        </ImageButton>
-                        <ImageButton x:Name="btnFont" BackgroundColor="OliveDrab" Clicked="btnFont_Clicked">
-                            <ImageButton.Source>
-                                    <FontImageSource
-                                    FontFamily="MaterialIconsOutlined-Regular"
-                                    Glyph="&#xe167;"
-                                    Size="20" />
-                            </ImageButton.Source>
-                            <ImageButton.Shadow>
-                                <Shadow Brush="Gray"
-                                    Offset="20,20"
-                                    Radius="40"
-                                    Opacity="0.8" />
-                            </ImageButton.Shadow>
-                        </ImageButton>
-                        <ImageButton x:Name="btnBack" BackgroundColor="LightSkyBlue" Clicked="btnBack_Clicked">
-                                <ImageButton.Source>
-                                        <FontImageSource
-                                        FontFamily="MaterialIconsOutlined-Regular"
-                                        Glyph="&#xe5e0;"
-                                        Size="20" />
-                                </ImageButton.Source>
-                                <ImageButton.Shadow>
-                                    <Shadow Brush="Gray"
-                                        Offset="20,20"
-                                        Radius="20"
-                                        Opacity="0.8" />
-                                </ImageButton.Shadow>
-                            </ImageButton>  
-                            <ImageButton x:Name="btnForward" BackgroundColor="LightSkyBlue" Clicked="btnForward_Clicked">
-                            <ImageButton.Source>
-                                    <FontImageSource
-                                    FontFamily="MaterialIconsOutlined-Regular"
-                                    Glyph="&#xe5e1;"
-                                    Size="20" />
-                            </ImageButton.Source>
-                            <ImageButton.Shadow>
-                                <Shadow Brush="Gray"
-                                    Offset="20,20"
-                                    Radius="40"
-                                    Opacity="0.8" />
-                            </ImageButton.Shadow>
-                        </ImageButton>  
-                    </FlexLayout>
+                                FontFamily="MaterialIconsOutlined-Regular"
+                                Glyph="&#xe5e0;"
+                                Size="20" />
+                        </ImageButton.Source>
+                        <ImageButton.Shadow>
+                            <Shadow Brush="Gray"
+                                Offset="20,20"
+                                Radius="20"
+                                Opacity="0.8" />
+                        </ImageButton.Shadow>
+                    </ImageButton>  
+                    <ImageButton x:Name="btnForward" BackgroundColor="LightSkyBlue" Clicked="btnForward_Clicked">
+                    <ImageButton.Source>
+                            <FontImageSource
+                            FontFamily="MaterialIconsOutlined-Regular"
+                            Glyph="&#xe5e1;"
+                            Size="20" />
+                    </ImageButton.Source>
+                    <ImageButton.Shadow>
+                        <Shadow Brush="Gray"
+                            Offset="20,20"
+                            Radius="40"
+                            Opacity="0.8" />
+                    </ImageButton.Shadow>
+                </ImageButton>  
+            </FlexLayout>
             <Grid 
                 x:Name="grdHeader"
                 Grid.Row="1"
@@ -230,8 +230,7 @@
                     HorizontalOptions="End"
                     Grid.Row="2"
                     Grid.Column="2"
-                    Padding="0,0,5,5"
-                    Margin="0,0,0,1">
+                    Padding="0,0,0,5">
                         <Label.FormattedText>
                             <FormattedString>
                                 <Span Text="Surah/Para lines - " FontSize="Micro" />
@@ -245,7 +244,7 @@
             <Grid 
                 IsVisible="{Binding IsBusy}"  
                 BackgroundColor="Transparent"
-                Margin="0,5,0,0"
+                Margin="0,3,0,0"
                 Grid.Row="2">
                 <ActivityIndicator x:Name="progInd"
                         IsRunning="{Binding IsBusy}"

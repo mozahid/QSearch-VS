@@ -74,7 +74,7 @@ public partial class RSurah1 : ContentPage, IQueryAttributable
         base.OnAppearing();
         var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
         lstView.IsVisible = true;
-        lstView.HeightRequest = screenHeight - 270;
+        lstView.HeightRequest = screenHeight - 275;
     }
     /// <summary>
     /// Lines by Lines
