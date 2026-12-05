@@ -28,7 +28,7 @@ public partial class AsmaHusana : ContentPage
 				asma.size_font_meaning = Math.Floor(screenWidth / 70);
 #else
 				asma.size_font = Math.Floor(screenWidth / 4.2);
-				asma.size_font_meaning = Math.Floor(screenWidth / 35);
+				asma.size_font_meaning = Math.Floor(screenWidth / 33);
 #endif
 				asma.font_arabic = "IndoPak";
 			}

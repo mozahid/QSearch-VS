@@ -185,7 +185,7 @@ public partial class RSurah2 : ContentPage, IQueryAttributable
                 reciteSurah.translation_ref_lines = references;
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.verse_translation_lines));
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.translation_ref_lines));
-                reciteSurah.font_translation = selectedLanguage == 2 ? "Urdu" : "Tahoma";
+                reciteSurah.font_translation = selectedLanguage == 2 ? "Urdu" : "Sans-Serif";
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.font_translation));
                 reciteSurah.isTranslationVisible = showTrans && selectedLanguage is 1 or 2;
             }

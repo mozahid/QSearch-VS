@@ -98,7 +98,7 @@ public partial class RSurah1 : ContentPage, IQueryAttributable
             showLine = new bool[10],
             fontColor = Color.Parse(Preferences.Default.Get<string>("FontColor", "Black")),
             fontSize = Preferences.Default.Get<int>("FontSize", 28),
-            font_translation = selectedLanguage == 2 ? "Urdu" : "Tahoma"
+            font_translation = selectedLanguage == 2 ? "Urdu" : "Sans-Serif"
         };
         for (int i = 0; i < surahs.Count; i++)
         {
@@ -118,7 +118,7 @@ public partial class RSurah1 : ContentPage, IQueryAttributable
                             showLine = new bool[10],
                             fontColor = Color.Parse(Preferences.Default.Get<string>("FontColor", "Black")),
                             fontSize = Preferences.Default.Get<int>("FontSize", 28),
-                            font_translation = selectedLanguage == 2 ? "Urdu" : "Tahoma"
+                            font_translation = selectedLanguage == 2 ? "Urdu" : "Sans-Serif"
                         };              
                 groupedVerseCount = 0;
             }
@@ -193,7 +193,7 @@ public partial class RSurah1 : ContentPage, IQueryAttributable
                 reciteSurah.translation_ref_lines = references;
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.verse_translation_lines));
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.translation_ref_lines));
-                reciteSurah.font_translation = selectedLanguage == 2 ? "Urdu" : "Tahoma";
+                reciteSurah.font_translation = selectedLanguage == 2 ? "Urdu" : "Sans-Serif";
                 reciteSurah.NotifyBindingsChanged(nameof(ReciteSurah.font_translation));
                 reciteSurah.isTranslationVisible = showTrans && selectedLanguage is 1 or 2;
             }

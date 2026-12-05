@@ -15,7 +15,7 @@ public static class MauiProgram
             .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("Tahoma.ttf", "Tahoma");
+                // fonts.AddFont("Tahoma.ttf", "Tahoma");
                 fonts.AddFont("MaterialIconsOutlined-Regular.otf", "MaterialIconsOutlined-Regular");
                 fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons-Regular");
                 fonts.AddFont("NotoNaskhArabic-Regular.ttf", "NotoArabic");

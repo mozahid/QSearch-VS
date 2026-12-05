@@ -50,7 +50,7 @@
         <!--  other code  -->
         <!--  add style here  -->
     <Style Class="FlyoutItemLabelStyle" TargetType="Label"> 
-            <Setter Property="FontFamily" Value="Tahoma" />
+            <Setter Property="FontFamily" Value="Sans-Serif" />
             <Setter Property="FontSize"   Value="Medium" />
             <Setter Property="TextColor" Value="Blue" />
             <Setter Property="BackgroundColor" Value="Ghostwhite" />

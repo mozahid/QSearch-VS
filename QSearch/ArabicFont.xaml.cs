@@ -51,7 +51,7 @@ public partial class ArabicFont : ContentPage
             Platform.CurrentActivity.HideKeyboard(Platform.CurrentActivity.CurrentFocus);
     layout.HeightRequest = 525;
 #elif IOS
-    layout.HeightRequest = screenHeight * 0.75;
+    layout.HeightRequest = (screenHeight > 625) ? screenHeight * 0.75 : screenHeight;
 #else
     layout.HeightRequest = screenHeight * 0.60;
 #endif

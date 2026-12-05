@@ -48,7 +48,7 @@ public partial class App : Application
         {
             if (!OperatingSystem.IsAndroidVersionAtLeast(21))
             {
-                await Application.Current.Windows[0].Page.DisplayAlertAsync("Q-Search", "Android 5 or later devices are supported only!", "Ok");
+                await Application.Current.Windows[0].Page.DisplayAlertAsync("Q-Search", "Android 21 or later devices are supported only!", "Ok");
                 Application.Current.Quit();
             }
         }

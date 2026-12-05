@@ -76,7 +76,7 @@ public partial class CommonSearch : ContentPage
 						case 1:
 							_v.translation = _v.verse_english;
 							_v.translation_ref = _v.english_ref;
-							_v.font_translation = "Tahoma";
+							_v.font_translation = "Sans-Serif";
 							_v.translation_alignment = TextAlignment.Start;
 							break;
 						case 2:
@@ -88,7 +88,7 @@ public partial class CommonSearch : ContentPage
 						default:
 							_v.translation = _v.verse_english;
 							_v.translation_ref = _v.english_ref;
-							_v.font_translation = "Tahoma";
+							_v.font_translation = "Sans-Serif";
 							_v.translation_alignment = TextAlignment.Start;
 							break;
 					}
@@ -171,7 +171,7 @@ public partial class CommonSearch : ContentPage
 						{
 							case 1:
 								Verses[Verses.Count - 1].translation_alignment = TextAlignment.Start;
-								Verses[Verses.Count - 1].font_translation = "Tahoma";
+								Verses[Verses.Count - 1].font_translation = "Sans-Serif";
 								break;
 							case 2:
 								Verses[Verses.Count - 1].translation_alignment = TextAlignment.End;
@@ -179,7 +179,7 @@ public partial class CommonSearch : ContentPage
 								break;
 							default:
 								Verses[Verses.Count - 1].translation_alignment = TextAlignment.Start;
-								Verses[Verses.Count - 1].font_translation = "Tahoma";
+								Verses[Verses.Count - 1].font_translation = "Sans-Serif";
 								break;
 						}
 					}
@@ -218,7 +218,7 @@ public partial class CommonSearch : ContentPage
 							case 1:
 								_v.translation = _v.verse_english;
 								_v.translation_ref = _v.english_ref;
-								_v.font_translation = "Tahoma";
+								_v.font_translation = "Sans-Serif";
 								_v.translation_alignment = TextAlignment.Start;
 								break;
 							case 2:
@@ -230,7 +230,7 @@ public partial class CommonSearch : ContentPage
 							default:
 								_v.translation = _v.verse_english;
 								_v.translation_ref = _v.english_ref;
-								_v.font_translation = "Tahoma";
+								_v.font_translation = "Sans-Serif";
 								_v.translation_alignment = TextAlignment.Start;
 								break;
 						}

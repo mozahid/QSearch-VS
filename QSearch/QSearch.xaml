@@ -24,7 +24,7 @@
             HorizontalOptions="Center"
             TextColor="#799116"
             FontSize = "24"
-            FontFamily="Tahoma"
+            FontFamily="Sans-Serif"
             LineBreakMode="NoWrap"
             Grid.Row="0" />
         <HorizontalStackLayout

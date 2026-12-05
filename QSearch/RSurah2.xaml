@@ -170,7 +170,7 @@
                     </Border.Shadow>    
                 </Border>
                 <Label
-                    FontFamily="Tahoma"
+                    FontFamily="Sans-Serif"
                     FontSize="Small"
                     TextColor="SlateBlue"
                     HorizontalOptions="Start"
@@ -219,7 +219,7 @@
                     </Label.FormattedText>
                 </Label>
                  <Label
-                    FontFamily="Tahoma"
+                    FontFamily="Sans-Serif"
                     HorizontalOptions="Start"
                     Grid.Row="2"
                     Grid.Column="0"
@@ -232,7 +232,7 @@
                         </Label.FormattedText>
                 </Label>               
                 <Label
-                    FontFamily="Tahoma"
+                    FontFamily="Sans-Serif"
                     HorizontalOptions="End"
                     Grid.Row="2"
                     Grid.Column="2"

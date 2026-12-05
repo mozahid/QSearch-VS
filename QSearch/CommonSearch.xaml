@@ -217,7 +217,7 @@
                                                     <Label 
                                                         FontSize="Medium"
                                                         FontAttributes="Bold"
-                                                        FontFamily="Tahoma"
+                                                        FontFamily="Sans-Serif"
                                                         Grid.Row="2"
                                                         Grid.Column="0"
                                                         Grid.ColumnSpan="3"

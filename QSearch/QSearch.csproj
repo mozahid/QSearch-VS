@@ -20,14 +20,14 @@
 		<ApplicationIdGuid>739d3cd0-12fe-4bd6-8400-216055e3842d</ApplicationIdGuid>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>7.0.3</ApplicationDisplayVersion>
-		<ApplicationVersion>27.0.3</ApplicationVersion>
+		<ApplicationDisplayVersion>7.0.4</ApplicationDisplayVersion>
+		<ApplicationVersion>27.0.4</ApplicationVersion>
 		<!-- Android Only-->
-		<AndroidVersionCode>49</AndroidVersionCode>
+		<!-- MacCatalyst version for prod 26.0, and here 15.0-->
+		<AndroidVersionCode>50</AndroidVersionCode>
 		<UseMaterial3>true</UseMaterial3>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
-	<!-- this system supports maccatalyst 17.0 only, for prod use 26.0 -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">26.0</SupportedOSPlatformVersion>
 		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
