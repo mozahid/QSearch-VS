@@ -193,7 +193,7 @@ namespace QSearch
                     case 1:
                         v.translation = v.verse_english;
                         v.translation_ref = v.english_ref;
-                        v.font_translation = "Tahoma";
+                        v.font_translation = "Sans-Serif";
                         break;
                     case 2:
                         v.translation = v.verse_urdu;

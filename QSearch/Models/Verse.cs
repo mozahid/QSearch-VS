@@ -36,7 +36,7 @@ namespace QSearch
         public string tafsir {get;set; }
         public string translation {get;set;}
         public string translation_ref {get;set;}
-        public string font_translation { get; set; } = "Tahoma";
+        public string font_translation { get; set; } = "Sans-Serif";
         public Microsoft.Maui.TextAlignment translation_alignment {get;set;} = 0;
         public string english_ref {get;set;}
         public string urdu_ref {get;set;}

@@ -149,7 +149,6 @@
 	  <None Remove="Resources\Splash\" />
 	  <None Remove="Resources\Splash\quransplash-1.svg" />
 	  <None Remove="Resources\Splash\quransplash1.svg" />
-	  <None Remove="Resources\Fonts\Tahoma.ttf" />
 	  <None Remove="Models\" />
 	  <None Remove="Platforms\Android\Resources\drawable\" />
 	  <None Remove="Resources\Fonts\MaterialIcons-Regular.ttf" />

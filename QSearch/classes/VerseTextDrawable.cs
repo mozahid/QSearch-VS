@@ -255,7 +255,7 @@ public class VerseTextDrawable : IDrawable
                 lineHeight / 2);
         }
 
-        canvas.Font = new Microsoft.Maui.Graphics.Font("Tahoma", Convert.ToInt32(18));
+        canvas.Font = new Microsoft.Maui.Graphics.Font("Sans-Serif", Convert.ToInt32(18));
         canvas.FontSize = Convert.ToInt32(18) * 0.65f;
         canvas.FontColor = _control.TextColor;
 
