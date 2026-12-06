@@ -18,7 +18,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
 {
     QuranDB dB;
     //Options opt;
-    OptionsData ret = new OptionsData();
+    OptionsData ret = new();
     private string words_entered = string.Empty;
     private int firstItem = 0;
     Progress progress;
@@ -97,6 +97,11 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             txtSearch.Focus();
         }
         srchOption.SelectedIndex = 0;
+        var screenWidth = DeviceDisplay.MainDisplayInfo.Width / DeviceDisplay.MainDisplayInfo.Density;
+        if (screenWidth < 400)
+        {
+            txtSearch.WidthRequest = screenWidth - 150;
+        }
     }
     /// <summary>
     /// disable hardware back button
@@ -115,9 +120,8 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
     async void txtSearch_Completed(System.Object sender, System.EventArgs e)
     {
         Entry txt = (Entry)sender;
-        var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
         int wordcount = 0;
-        //string integer_pattern = @"\d+";
+        var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
 
         if (txt.Text.Length == 0)
         {

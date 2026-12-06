@@ -20,11 +20,11 @@
 		<ApplicationIdGuid>739d3cd0-12fe-4bd6-8400-216055e3842d</ApplicationIdGuid>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>7.0.4</ApplicationDisplayVersion>
-		<ApplicationVersion>27.0.4</ApplicationVersion>
+		<ApplicationDisplayVersion>7.0.5</ApplicationDisplayVersion>
+		<ApplicationVersion>27.0.5</ApplicationVersion>
 		<!-- Android Only-->
 		<!-- MacCatalyst version for prod 26.0, and here 15.0-->
-		<AndroidVersionCode>50</AndroidVersionCode>
+		<AndroidVersionCode>51</AndroidVersionCode>
 		<UseMaterial3>true</UseMaterial3>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
