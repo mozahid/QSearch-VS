@@ -27,21 +27,25 @@ public class LangDetection
         var subtype = imm.CurrentInputMethodSubtype;
         if (subtype != null)
         {
-    #if ANDROID24_0_OR_GREATER
+#if ANDROID24_0_OR_GREATER
                 var langTag = subtype.LanguageTag;
-    #else
+#else
                 var langTag = subtype.Locale;    
-    #endif
+#endif
                 languageDetected = langTag.Substring(0, 2);
         }
     }
 #endif
-#if IOS 
+#if IOS
 #pragma warning disable CA1422
     languageDetected = UITextInputMode.CurrentInputMode?.PrimaryLanguage.Substring(0, 2) ?? "en";
 #pragma warning restore CA1422
 #endif
+#if WINDOWS
+        languageDetected = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+#endif
     }
+
 
     public LangDetection(string input)
     {

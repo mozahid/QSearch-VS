@@ -147,6 +147,7 @@ public class VerseTextView : GraphicsView
 #if WINDOWS
         // Do not let WinUI mirror the custom drawing surface. The Windows
         // drawable applies RTL text direction and right alignment itself.
+        //SizeChanged += OnSizeChanged;
         FlowDirection = FlowDirection.LeftToRight;
 #endif
         _arabicTextLayout = Handler?.MauiContext?.Services.GetService<IArabicTextLayout>();
@@ -158,13 +159,20 @@ public class VerseTextView : GraphicsView
         //InvalidateMeasure();
     }
 
-    // protected override void OnSizeAllocated(double width, double height)
-    // {
-    //     base.OnSizeAllocated(width, height);
-    //     SetDrawable();
-    //     //Invalidate();
-    // }
-
+    //protected override void OnSizeAllocated(double width, double height)
+    //{
+    //    base.OnSizeAllocated(width, height);
+    //    SetDrawable();
+    //    Invalidate();
+    //}
+#if WINDOWS
+    private void OnSizeChanged(object? sender, EventArgs e)
+    {
+        SetDrawable();
+        InvalidateMeasure();
+        Invalidate();
+    }
+#endif
     protected override Size MeasureOverride(
         double widthConstraint,
         double heightConstraint)

@@ -465,15 +465,15 @@ public static class CanvasRtlExtensions
 #elif WINDOWS
             // Force an RTL paragraph for Win2D. ICanvas.DrawString has no direction
             // argument, so Arabic can otherwise be laid out as an LTR paragraph.
-            // The exact-width rectangle keeps the visual right edge at `width`.
-            sz = canvas.GetStringSize(line, font, fontSize).Width;
+            // Use the full layout rectangle: a measured-width rectangle can clip
+            // glyph overhangs or shaped Arabic whose rendered width differs slightly.
             canvas.DrawString(
                 "\u202B" + line + "\u202C",
-                width - sz,
+                x,
                 currentY,
-                sz,
+                width,
                 lineHeight,
-                HorizontalAlignment.Left,
+                HorizontalAlignment.Right,
                 VerticalAlignment.Top
             );
 #else
