@@ -12,6 +12,7 @@ namespace QSearch
         public string para_name { get; set; }
         public int chapter_number { get; set; }
         public string verse_arabic { get; set; }
+        public FormattedString verse_arabic_formatted { get; set; }
         public string verse_english { get; set; }
         public FormattedString verse_english_formatted { get; set; }
         public string verse_arabic_clean { get; set; }

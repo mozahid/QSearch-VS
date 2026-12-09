@@ -345,9 +345,9 @@
                                             <Label
                                                 FontAttributes="Bold"
                                                 FontSize="Large"
-                                                Text="{Binding verse_arabic}" 
+                                                FormattedText="{Binding verse_arabic_formatted}"
                                                 FontFamily="{Binding font}"
-                                                TextType="Html"
+                                                TextType="Text"
                                                 VerticalOptions="Start"
                                                 HorizontalOptions="End"
                                                 HorizontalTextAlignment="End"

@@ -21,10 +21,12 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
     private int firstItem = 0;
     Progress progress;
     List<Verse> Verses = new List<Verse>();
+    string currentLanguage = "en";
     /// <summary>
     /// by default show English translation only
     /// </summary>
     public int selectedLanguage = 1;
+    int wordcount = 0;
     /// <summary>
     /// check latest version
     /// </summary>
@@ -118,7 +120,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
     async void txtSearch_Completed(System.Object sender, System.EventArgs e)
     {
         Entry txt = (Entry)sender;
-        int wordcount = 0;
+
         var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
 
         if (txt.Text.Length == 0)
@@ -129,6 +131,8 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
         imgNotes.IsVisible = false;
         lstView.ItemsSource = null;
 
+        /// used if only one arabic word is entered, to count the number of times it appears in the quran //
+        wordcount = 0;
         Verses = new List<Verse>();
         string[] words = txt.Text.Trim().Split(' ');
         // if not any english alpah //
@@ -146,7 +150,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             words[0] = words[0].Replace('\u201d', '"');
         }
         var srch = "";
-        string currentLanguage = "en";
+
         LangDetection lang = new LangDetection(txt.Text);
         currentLanguage = lang.LanguageDetected;
         if (currentLanguage == "en" && selectedLanguage != 1)
@@ -239,6 +243,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             _v.font = Preferences.Default.Get<string>("Font", "NotoArabic");
             _v.showSujood = _v.sujood == 1? true: false;
             _v.showRuku = _v.ruku == 1 ? true: false;
+            _v.verse_arabic_formatted = BuildHighlightedFormattedString(_v.verse_arabic, "");
             _v.verse_english_formatted = BuildHighlightedFormattedString(_v.verse_english, "");
             _v.verse_urdu_formatted = BuildHighlightedFormattedString(_v.verse_urdu, "");
             // show translation based on user selection //
@@ -311,123 +316,21 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     break;
                 case "ar":
                 // multiple words //
-                        HashSet<string> foundWords =  new(StringComparer.OrdinalIgnoreCase)
-                        {
-                            "<sp",
-                            "<spa",
-                            "<span",
-                            "<span ",
-                            "<span s",
-                            "<span sty",
-                            "<span styl",
-                            "<span style",
-                            "<span style="
-                        };
                         foreach (Verse v in Verses)
                         {
-                           for (int i = 0; i < words.Length; i++)
+                            for (int i = 0; i < words.Length; i++)
                             {
                                 srch = words[i].Trim();
-                                int loc=0;
-                                string w="";
-                                if (srch.Length == 0) continue;
-                                
-                                if (v.verse_arabic.Contains("</span>")
-                                    && srchOption.SelectedItem.Equals("Single"))
-                                {
-                                    loc = v.verse_arabic.LastIndexOf("</span>") + 7;
-                                }
-                                else
-                                {
-                                    loc = v.verse_arabic_clean.IndexOf(srch);
-                                }
-                                if (loc >= 0)
-                                {
-                                    bool found = false;
-                                    while (!found && (loc + srch.Length * 2) < v.verse_arabic.Length)
-                                    {
-                                        w = v.verse_arabic.Substring(loc, srch.Length + srch.Length / 2);
-                                        if (foundWords.Contains(w.Trim().ToLower()))
-                                        {
-                                            loc += 39;
-                                            continue;
-                                        }
-                                        else if (w.Trim().StartsWith("<p style")
-                                                ||
-                                                w.Trim().StartsWith("<p st")
-                                                ||
-                                                w.Trim().StartsWith("<p"))
-                                        {
-                                            loc += 31;
-                                            continue;
-                                        }
-                                        else if (w.Trim().StartsWith("</p"))
-                                        {
-                                            loc += 7;
-                                            continue;
-                                        }
-                                        else if (w.Trim().StartsWith("</sp"))
-                                        {
-                                            loc += 7;
-                                            continue;
-                                        }
-                                        if (foundWord(srch, v.verse_arabic.Substring(loc, srch.Length + srch.Length / 2), 
-                                                      v, words.Length, ref wordcount, loc, srch.Length + srch.Length / 2))
-                                            {
-                                                found = true;
-                                                w = v.verse_arabic.Substring(loc, srch.Length + srch.Length / 2);
-                                            }
-                                        else if (foundWord(srch, v.verse_arabic.Substring(loc, srch.Length + Convert.ToInt32(srch.Length / 1.5)), 
-                                                            v, words.Length, ref wordcount, loc, srch.Length + Convert.ToInt32(srch.Length / 1.5)))
-                                            {
-                                                found = true;
-                                                w = v.verse_arabic.Substring(loc, srch.Length + Convert.ToInt32(srch.Length / 1.5));
-                                            }
-                                        else if (foundWord(srch, v.verse_arabic.Substring(loc, srch.Length * 2), 
-                                                            v, words.Length, ref wordcount, loc, srch.Length * 2))
-                                            {
-                                                found = true;
-                                                w = v.verse_arabic.Substring(loc, srch.Length * 2);
-                                            }
-                                        else if (foundWord(srch, v.verse_arabic.Substring(loc, srch.Length * 2 + 1), 
-                                                            v, words.Length, ref wordcount, loc, srch.Length * 2 + 1))
-                                            {
-                                                found = true;
-                                                w = v.verse_arabic.Substring(loc, srch.Length * 2 + 1);
-                                            }
-
-                                        loc += 1;
-                                    }
-                                    // highlight only if found //
-                                    if (found)
-                                    {
-                                        v.verse_arabic = v.verse_arabic.Replace(w, "<span style=\"background-color:yellow\">" + w + "</span>"); 
-                                        if (srchOption.SelectedItem.Equals("Single"))
-                                        {
-                                            /// remove extra highlights for single occurrence
-                                           var loc2 = v.verse_arabic.IndexOf(w);
-                                           if (loc2 >= 0 && loc2 < loc)
-                                           {
-                                               loc2 = v.verse_arabic.IndexOf("<span style=\"background-color:yellow\">" + w + "</span>");
-                                                while (loc2 >= 0 && loc2 < loc)
-                                                {
-                                                    v.verse_arabic = v.verse_arabic.Remove(loc2,38); 
-                                                    loc2 = v.verse_arabic.IndexOf("</span>");
-                                                    v.verse_arabic = v.verse_arabic.Remove(loc2, 7); // remove "</span>"
-                                                    loc2 = v.verse_arabic.IndexOf("<span style=\"background-color:yellow\">" + w + "</span>");
-                                                }
-                                           }
-                                        }
-                                        found = false;
-                                    }
-                                    if (!v.verse_arabic.Contains("<p style=\"text-align:right;\">"))
-                                    v.verse_arabic = "<p style=\"text-align:right;\">" + v.verse_arabic + "</p>";
-                                    //// if we need to show urdu translation, on clicking the language, right align it//
-                                    if (v.verse_urdu != null)
-                                        if (!v.verse_urdu.Contains("<p style=\"text-align:right;\">"))
-                                            v.verse_urdu = "<p style=\"text-align:right;\">" + v.verse_urdu + "</p>";  
-                                }
+                                var normalizedText = normalize(v.verse_arabic);
+                            if (normalizedText.IndexOf(srch) >= 0)
+                            {
+                                v.verse_arabic_formatted = BuildHighlightedFormattedString(v.verse_arabic, srch);
                             }
+                            else
+                            {
+                                v.verse_arabic_formatted = BuildHighlightedFormattedString(v.verse_arabic, "");
+                            }
+                        }
                         }
                     break;
                 case "ur":
@@ -726,11 +629,18 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
         int matchIndex = 0;
         while (index < plainOrSimpleText.Length)
         {
-            switch(selectedLanguage)
+            switch ( currentLanguage )
             {
-                case 2:
+                case "ur":
                     searchWord = searchWord.Trim();
                     matchIndex = plainOrSimpleText.IndexOf(
+                                     searchWord,
+                                    index, StringComparison.Ordinal);
+                    break;
+                case "ar":
+                    searchWord = searchWord.Trim();
+                    var normalizedText = normalize(plainOrSimpleText);
+                    matchIndex = normalizedText.IndexOf(
                                      searchWord,
                                     index, StringComparison.Ordinal);
                     break;
@@ -748,13 +658,18 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                 formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..], TextColor = Colors.Black, FontAttributes =FontAttributes.Bold });
                 break;
             }
-            if (matchIndex > index)
+            /// for arabic we use char by char to compare
+            if (currentLanguage != "ar")
             {
-                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..matchIndex], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
+                if (matchIndex > index)
+                {
+                    formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..matchIndex], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
+                }
             }
-            switch (selectedLanguage)
+
+            switch (currentLanguage)
             {
-                case 2:
+                case "ur":
                     int length = searchWord.Length;
                     formatted.Spans.Add(new Span
                     {
@@ -764,6 +679,33 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     });
                     /// look for next occurrence after the highlighted word, so that it does not highlight the same word again //
                     index = matchIndex + length;
+                    break;
+                case "ar":
+                    bool found = false;
+                    while (!found)
+                    {
+                        int arLength = searchWord.Length * 2; // Assuming each Arabic character is represented by 2 characters in the string
+                        if ((matchIndex + arLength) < plainOrSimpleText.Length)
+                        {
+                            var w = plainOrSimpleText.Substring(matchIndex, arLength);
+                            found = foundWord(searchWord, w, new Verse { verse_arabic = plainOrSimpleText }, 1, ref arLength, matchIndex, 1);
+                            if (!found)
+                                matchIndex++;
+                        }
+                        else
+                            break;
+                    }
+
+                    int arLength = searchWord.Length;
+                    formatted.Spans.Add(new Span
+                    {
+                        Text = plainOrSimpleText.Substring(matchIndex, arLength + 2),
+                        TextColor = Colors.Black,
+                        BackgroundColor = Colors.Yellow,
+                        FontAttributes = FontAttributes.Bold
+                    });
+                    /// look for next occurrence after the highlighted word, so that it does not highlight the same word again //
+                    index = matchIndex + arLength + 2;
                     break;
                 default:
 
