@@ -6,8 +6,6 @@ using SQLitePCL;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Maui;
-using System;
-using Microsoft.Maui.Devices;
 
 #if ANDROID
 using Android.Views;
@@ -149,12 +147,8 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
         }
         var srch = "";
         string currentLanguage = "en";
-#if MACCATALYST
         LangDetection lang = new LangDetection(txt.Text);
         currentLanguage = lang.LanguageDetected;
-#else
-        currentLanguage = new LangDetection().LanguageDetected;
-#endif
         if (currentLanguage == "en" && selectedLanguage != 1)
         {
             await DisplayAlertAsync("Q-Search", "Please choose English translation for search!", "Ok");
@@ -245,8 +239,10 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             _v.font = Preferences.Default.Get<string>("Font", "NotoArabic");
             _v.showSujood = _v.sujood == 1? true: false;
             _v.showRuku = _v.ruku == 1 ? true: false;
+            _v.verse_english_formatted = BuildHighlightedFormattedString(_v.verse_english, "");
+            _v.verse_urdu_formatted = BuildHighlightedFormattedString(_v.verse_urdu, "");
             // show translation based on user selection //
-            switch(selectedLanguage)
+            switch (selectedLanguage)
             {
                 case 1:
                     _v.showEnglish = true;
@@ -262,7 +258,6 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     break;
             }
         }
-        lstView.ItemsSource = Verses;
         if (Verses.Count() == 0)
         {
             await DisplayAlertAsync("Q-Search", "No search found!", "OK");
@@ -292,25 +287,25 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                                     if (exactWordIndex > 0)
                                     {
                                         string exactWord = v.verse_english.Substring(exactWordIndex, srch.Length);
-                                        v.verse_english = v.verse_english.Replace(" " + srch + " ", "<span style=\"background-color:yellow\">" + " " + exactWord + " " + "</span>", StringComparison.CurrentCultureIgnoreCase);
-                                        v.verse_english = v.verse_english.Replace(" " + srch + ".", "<span style=\"background-color:yellow\">" + " " + exactWord + "." + "</span>", StringComparison.CurrentCultureIgnoreCase);
-                                        v.verse_english = v.verse_english.Replace(" " + srch + "!", "<span style=\"background-color:yellow\">" + " " + exactWord + "!" + "</span>", StringComparison.CurrentCultureIgnoreCase);
-                                        v.verse_english = v.verse_english.Replace(" " + srch + ",", "<span style=\"background-color:yellow\">" + " " + exactWord + "," + "</span>", StringComparison.CurrentCultureIgnoreCase);
+                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + " ");
+                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + ".");
+                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + "!");
+                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + ",");
+
                                     }
                                     else
-                                        v.verse_english = v.verse_english.Replace(" " + srch + " ", "<span style=\"background-color:yellow\">" + " " + srch + "." + "</span>", StringComparison.CurrentCultureIgnoreCase);
+                                        //v.verse_english = v.verse_english.Replace(" " + srch + " ", "<span style=\"background-color:yellow\">" + " " + srch + "." + "</span>", StringComparison.CurrentCultureIgnoreCase);
+                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + " ");
                                 }
                             }
                             else
                             {
                                 if (!dB.prepositions.Contains(srch))
-                                    v.verse_english = v.verse_english.Replace(srch, "<span style=\"background-color:yellow\">" + srch + "</span>", StringComparison.CurrentCultureIgnoreCase);
+                                    v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch);
+
                             }
                             if (!v.verse_arabic.Contains("<p style=\"text-align:right;\">"))
                                 v.verse_arabic = "<p style=\"text-align:right;\">" + v.verse_arabic + "</p>";
-                            //// if we need to show urdu translation, on clicking the language, right align it//
-                            if (!v.verse_urdu.Contains("<p style=\"text-align:right;\">"))
-                                v.verse_urdu = "<p style=\"text-align:right;\">" + v.verse_urdu + "</p>";  
                         }
                     }
                     break;
@@ -443,10 +438,12 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                         {
                             if (v.verse_urdu.IndexOf(srch) >= 0)
                             {
-                                v.verse_urdu = v.verse_urdu.Replace(srch, "<span style=\"background-color:yellow\"> " + srch + " </span>", StringComparison.CurrentCultureIgnoreCase);
+                                v.verse_urdu_formatted = BuildHighlightedFormattedString(v.verse_urdu, srch);
                             }
-                            if (!v.verse_urdu.Contains("<p style=\"text-align:right;\">"))
-                                v.verse_urdu = "<p style=\"text-align:right;\">" + v.verse_urdu + "</p>"; 
+                            else
+                            {
+                                v.verse_urdu_formatted = BuildHighlightedFormattedString(v.verse_urdu, "");
+                            }
                             if (!v.verse_arabic.Contains("<p style=\"text-align:right;\">"))
                                 v.verse_arabic = "<p style=\"text-align:right;\">" + v.verse_arabic + "</p>";
                         }
@@ -456,6 +453,8 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     break;
             }
         }
+        // Bind only after the verse text has been transformed for highlighting.
+        lstView.ItemsSource = Verses;
         txt.SelectionLength = txt.Text.Length;
         lblWords.IsVisible = false;
         totalWords.IsVisible = false;
@@ -702,5 +701,85 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             Dispatcher.Dispatch(() => lstView.ScrollTo(firstItem, position: ScrollToPosition.Center, animate: true));
             progress.HideProgress();
         }
+    }
+
+    /// <summary>
+    /// used to find higlighted word in a string
+    /// </summary>
+    /// <param name="plainOrSimpleText"></param>
+    /// <param name="searchWord"></param>
+    /// <returns></returns>
+    public FormattedString BuildHighlightedFormattedString(string plainOrSimpleText, string searchWord)
+    {
+        var formatted = new FormattedString();
+
+        if (string.IsNullOrEmpty(plainOrSimpleText))
+            return formatted;
+
+        if (string.IsNullOrWhiteSpace(searchWord) || string.IsNullOrEmpty(searchWord))
+        {
+            formatted.Spans.Add(new Span { Text = plainOrSimpleText });
+            return formatted;
+        }
+
+        int index = 0;
+        int matchIndex = 0;
+        while (index < plainOrSimpleText.Length)
+        {
+            switch(selectedLanguage)
+            {
+                case 2:
+                    searchWord = searchWord.Trim();
+                    matchIndex = plainOrSimpleText.IndexOf(
+                                     searchWord,
+                                    index, StringComparison.Ordinal);
+                    break;
+                default:
+                    matchIndex = plainOrSimpleText.IndexOf(
+                        searchWord,
+                        index,
+                        StringComparison.CurrentCultureIgnoreCase);
+                    break;
+            }
+
+
+            if (matchIndex < 0)
+            {
+                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..], TextColor = Colors.Black, FontAttributes =FontAttributes.Bold });
+                break;
+            }
+            if (matchIndex > index)
+            {
+                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..matchIndex], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
+            }
+            switch (selectedLanguage)
+            {
+                case 2:
+                    int length = searchWord.Length;
+                    formatted.Spans.Add(new Span
+                    {
+                        Text = plainOrSimpleText.Substring(matchIndex, length),
+                        TextColor = Colors.Blue,
+                        FontAttributes = FontAttributes.Bold
+                    });
+                    /// look for next occurrence after the highlighted word, so that it does not highlight the same word again //
+                    index = matchIndex + length;
+                    break;
+                default:
+
+                    formatted.Spans.Add(new Span
+                    {
+                        Text = plainOrSimpleText.Substring(matchIndex, searchWord.Length),
+                        BackgroundColor = Colors.Yellow,
+                        TextColor = Colors.Black,
+                        FontAttributes = FontAttributes.Bold
+                    });
+                    index = matchIndex + searchWord.Length;
+                    break;
+            }
+
+        }
+
+        return formatted;
     }
 }

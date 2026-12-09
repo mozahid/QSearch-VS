@@ -1,8 +1,6 @@
 using System;
 using System.Globalization;
-using System.Linq;
-using System.Text.RegularExpressions;
-
+using System.Runtime.InteropServices;
 
 
 #if ANDROID
@@ -12,11 +10,17 @@ using System.Text.RegularExpressions;
 #if IOS
     using UIKit;
 #endif
+
 namespace QSearch;
 
 public class LangDetection
 {
-    private string languageDetected;
+    private string languageDetected = "en";
+#if WINDOWS
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetKeyboardLayout(uint threadId);
+
+#endif
     public LangDetection()
     {
 #if ANDROID
@@ -49,6 +53,7 @@ public class LangDetection
 
     public LangDetection(string input)
     {
+#if !WINDOWS
         if (input.Any(c => c >= 0x0600 && c <= 0x06FF))
         {
             languageDetected = "ar";
@@ -71,9 +76,22 @@ public class LangDetection
                 languageDetected = "fr";
             }
         }
+#else
+        var culture = GetActiveCulture();
+        languageDetected = culture.TwoLetterISOLanguageName; // e.g. "en" or "ar"
+#endif 
     }
     public string LanguageDetected
     {
         get { return languageDetected; }
     }
+    public CultureInfo GetActiveCulture()
+    {
+        // threadId 0 means the current thread.
+        IntPtr layout = GetKeyboardLayout(0);
+        int languageId = (int)(layout.ToInt64() & 0xFFFF);
+
+        return CultureInfo.GetCultureInfo(languageId);
+    }
+
 }

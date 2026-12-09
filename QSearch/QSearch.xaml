@@ -363,11 +363,10 @@
                                             <Label 
                                                 FontSize="Medium"
                                                 FontAttributes="Bold"
-                                                TextColor="Black"
-                                                TextType="Html"
+                                                TextType="Text"
                                                 LineBreakMode="WordWrap"
                                                 IsVisible="{Binding showEnglish}"
-                                                Text="{Binding verse_english}"
+                                                FormattedText="{Binding verse_english_formatted}"
                                                 Grid.Row="5" Grid.ColumnSpan="3" />
                                             <Label
                                                 FontSize="Micro"
@@ -379,12 +378,13 @@
                                             <Label 
                                                 FontSize="Medium"
                                                 FontAttributes="Bold"
-                                                TextColor="Black"
-                                                TextType="Html"
+                                                TextType="Text"
                                                 FontFamily="Urdu"
+                                                VerticalOptions="Start"
+                                                HorizontalOptions="End"
                                                 HorizontalTextAlignment="End"
                                                 IsVisible="{Binding showUrdu}"
-                                                Text="{Binding verse_urdu}"
+                                                FormattedText="{Binding verse_urdu_formatted}"
                                                 Grid.Row="7" Grid.ColumnSpan="3" />
                                             <Label
                                                 FontSize="Micro"

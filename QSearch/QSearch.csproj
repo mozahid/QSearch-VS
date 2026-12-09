@@ -68,6 +68,7 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="14.1.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.7" />
 		<PackageReference Include="Sentry.Maui" Version="6.4.1" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.10.196-beta" />
@@ -127,6 +128,9 @@
 	</ItemGroup>
 	<ItemGroup>
 		<MauiSplashScreen Include="Resources\Splash\qssplash_splash.svg" Color="#799116" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.19041.0'">
+		<Content Include="$(IntermediateOutputPath)resizetizer\sp\qssplash_splashSplashScreen.scale-100.png" Link="qssplash_splashSplashScreen.png" />
 	</ItemGroup>
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appiconfg.svg" />

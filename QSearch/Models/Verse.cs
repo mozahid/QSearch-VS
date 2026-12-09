@@ -13,8 +13,11 @@ namespace QSearch
         public int chapter_number { get; set; }
         public string verse_arabic { get; set; }
         public string verse_english { get; set; }
+        public FormattedString verse_english_formatted { get; set; }
         public string verse_arabic_clean { get; set; }
         public string verse_urdu { get; set; }
+
+        public FormattedString verse_urdu_formatted { get; set; }
         public string chapter_name_arabic { get; set; }
         public string chapter_name_english { get; set; }
         public string class_arabic { get; set; }
