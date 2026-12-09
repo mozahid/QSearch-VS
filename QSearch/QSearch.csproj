@@ -1,7 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<OutputType>Exe</OutputType>
 		<RootNamespace>QSearch</RootNamespace>
@@ -66,15 +66,16 @@
 		<MauiAsset Update="Resources\Raw\quranic_border_4.png" LogicalName="quranic_border_4_raw.png" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.Maui" Version="14.1.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.7" />
-		<PackageReference Include="Sentry.Maui" Version="6.4.1" />
-		<PackageReference Include="sqlite-net-pcl" Version="1.10.196-beta" />
-		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+		<PackageReference Include="Sentry.Maui" Version="7.1.0" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
 		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.51" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.4.1-pre1" />
 
 	</ItemGroup>
 
@@ -83,7 +84,6 @@
 		<None Remove="Resources\Splash\qssplash_splash.svg" />
 		<None Remove="Resources\Fonts\Tahoma.ttf" />
 		<None Remove="Models\" />
-		<None Remove="Platforms\Android\Resources\drawable\" />
 		<None Remove="Resources\Fonts\MaterialIcons-Regular.ttf" />
 		<None Remove="Resources\Fonts\MaterialIconsOutlined-Regular.otf" />
 		<None Remove="Resources\Images\about.svg" />
@@ -108,7 +108,6 @@
 	<ItemGroup>
 		<Folder Include="Resources\Splash\" />
 		<Folder Include="Models\" />
-		<Folder Include="Platforms\Android\Resources\drawable\" />
 		<Folder Include="Resources\AppIcon\" />
 	</ItemGroup>
 	<ItemGroup>
