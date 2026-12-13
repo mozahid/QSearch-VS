@@ -1,11 +1,14 @@
 ﻿
-using QSearch.Models;
-using Application = Microsoft.Maui.Controls.Application;
-using System.Text.RegularExpressions;
-using SQLitePCL;
+using CommunityToolkit.Maui;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Extensions;
-using CommunityToolkit.Maui;
+using CommunityToolkit.Mvvm.DependencyInjection;
+using QSearch.Models;
+using SQLitePCL;
+using System.Text.RegularExpressions;
+using Windows.Media.Audio;
+using static System.Net.Mime.MediaTypeNames;
+using Application = Microsoft.Maui.Controls.Application;
 
 #if ANDROID
 using Android.Views;
@@ -629,7 +632,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
         int matchIndex = 0;
         while (index < plainOrSimpleText.Length)
         {
-            switch ( currentLanguage )
+            switch (currentLanguage)
             {
                 case "ur":
                     searchWord = searchWord.Trim();
@@ -655,7 +658,7 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
 
             if (matchIndex < 0)
             {
-                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..], TextColor = Colors.Black, FontAttributes =FontAttributes.Bold });
+                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
                 break;
             }
             /// for arabic we use char by char to compare
@@ -681,31 +684,38 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     index = matchIndex + length;
                     break;
                 case "ar":
-                    bool found = false;
-                    while (!found)
+                    int arLength = searchWord.Length * 2; // Assuming each Arabic character is represented by 2 characters in the string
+                    string[] words = txtSearch.Text.Trim().Split(' ');
+                    while (true)
                     {
-                        int arLength = searchWord.Length * 2; // Assuming each Arabic character is represented by 2 characters in the string
                         if ((matchIndex + arLength) < plainOrSimpleText.Length)
                         {
                             var w = plainOrSimpleText.Substring(matchIndex, arLength);
-                            found = foundWord(searchWord, w, new Verse { verse_arabic = plainOrSimpleText }, 1, ref arLength, matchIndex, 1);
-                            if (!found)
-                                matchIndex++;
+                            /// check if the word is found in the verse, if yes then highlight it, else look for next occurrence //
+                            string w_normal = normalize(w);
+                            if ((w_normal.TrimStart() == searchWord + " ") || (w_normal.TrimStart() == searchWord)
+                                    || (w_normal.TrimEnd() == searchWord))
+                            {
+                                if (words.Length == 1)
+                                    wordcount++;
+                                formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..matchIndex], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
+                                formatted.Spans.Add(new Span
+                                {
+                                    Text = plainOrSimpleText.Substring(matchIndex, arLength),
+                                    TextColor = Colors.Black,
+                                    BackgroundColor = Colors.Yellow,
+                                    FontAttributes = FontAttributes.Bold
+                                });
+                                /// look for next occurrence after the highlighted word, so that it does not highlight the same word again //
+                                index = matchIndex + arLength;
+                                matchIndex += arLength;
+                            }
+                            matchIndex++;
                         }
-                        else
-                            break;
+                        else break;
                     }
-
-                    int arLength = searchWord.Length;
-                    formatted.Spans.Add(new Span
-                    {
-                        Text = plainOrSimpleText.Substring(matchIndex, arLength + 2),
-                        TextColor = Colors.Black,
-                        BackgroundColor = Colors.Yellow,
-                        FontAttributes = FontAttributes.Bold
-                    });
-                    /// look for next occurrence after the highlighted word, so that it does not highlight the same word again //
-                    index = matchIndex + arLength + 2;
+                    //// any remaining text after the last highlighted word //
+                    formatted.Spans.Add(new Span { Text = plainOrSimpleText[index..], TextColor = Colors.Black, FontAttributes = FontAttributes.Bold });
                     break;
                 default:
 
@@ -719,9 +729,9 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
                     index = matchIndex + searchWord.Length;
                     break;
             }
-
+            //// arabic word is searched inside switch case, so no further search is needed, so break the loop //
+            if (currentLanguage == "ar") break;
         }
-
         return formatted;
     }
 }
