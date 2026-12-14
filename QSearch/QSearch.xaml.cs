@@ -5,6 +5,7 @@ using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using QSearch.Models;
 using SQLitePCL;
+using System.Text;
 using System.Text.RegularExpressions;
 using Windows.Media.Audio;
 using static System.Net.Mime.MediaTypeNames;
@@ -280,79 +281,26 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             switch(currentLanguage)
             {
                 case "en":
-                    for (int i = 0; i < words.Length; i++)
+                    foreach (Verse v in Verses)
                     {
-                        srch = words[i].Replace("\"", "");
-                        foreach (Verse v in Verses)
-                        {
-
-                            if (words[i].Contains("\""))
-                            {
-                                // we want to search exact word and highlight that only //
-                                if (!dB.prepositions.Contains(srch))
-                                {
-                                    int exactWordIndex = v.verse_english.IndexOf(srch, 0, StringComparison.OrdinalIgnoreCase);
-                                    if (exactWordIndex > 0)
-                                    {
-                                        string exactWord = v.verse_english.Substring(exactWordIndex, srch.Length);
-                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + " ");
-                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + ".");
-                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + "!");
-                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + ",");
-
-                                    }
-                                    else
-                                        //v.verse_english = v.verse_english.Replace(" " + srch + " ", "<span style=\"background-color:yellow\">" + " " + srch + "." + "</span>", StringComparison.CurrentCultureIgnoreCase);
-                                        v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch + " ");
-                                }
-                            }
-                            else
-                            {
-                                if (!dB.prepositions.Contains(srch))
-                                    v.verse_english_formatted = BuildHighlightedFormattedString(v.verse_english, srch);
-
-                            }
-                            if (!v.verse_arabic.Contains("<p style=\"text-align:right;\">"))
-                                v.verse_arabic = "<p style=\"text-align:right;\">" + v.verse_arabic + "</p>";
-                        }
+                        v.verse_english_formatted = HighlightText(v.verse_english, words);
                     }
                     break;
                 case "ar":
-                // multiple words //
-                        foreach (Verse v in Verses)
+                    // multiple words //
+                    foreach (Verse v in Verses)
+                    {
+                        foreach(var w in words)
                         {
-                            for (int i = 0; i < words.Length; i++)
-                            {
-                                srch = words[i].Trim();
-                                var normalizedText = normalize(v.verse_arabic);
-                            if (normalizedText.IndexOf(srch) >= 0)
-                            {
-                                v.verse_arabic_formatted = BuildHighlightedFormattedString(v.verse_arabic, srch);
-                            }
-                            else
-                            {
-                                v.verse_arabic_formatted = BuildHighlightedFormattedString(v.verse_arabic, "");
-                            }
+                            v.verse_arabic_formatted = BuildHighlightedFormattedString(v.verse_arabic, w);
                         }
-                        }
+                    }
                     break;
                 case "ur":
-                    for (int i = 0; i < words.Length; i++)
+
+                    foreach (Verse v in Verses)
                     {
-                        srch = words[i].Trim();
-                        foreach (Verse v in Verses)
-                        {
-                            if (v.verse_urdu.IndexOf(srch) >= 0)
-                            {
-                                v.verse_urdu_formatted = BuildHighlightedFormattedString(v.verse_urdu, srch);
-                            }
-                            else
-                            {
-                                v.verse_urdu_formatted = BuildHighlightedFormattedString(v.verse_urdu, "");
-                            }
-                            if (!v.verse_arabic.Contains("<p style=\"text-align:right;\">"))
-                                v.verse_arabic = "<p style=\"text-align:right;\">" + v.verse_arabic + "</p>";
-                        }
+                        v.verse_urdu_formatted = HighlightText(v.verse_urdu, words);
                     }
                      break;
                 default:
@@ -374,53 +322,6 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             }
         }
         progress.HideProgress();
-    }
-    /// <summary>
-    /// search words with different lengths due to tashkeel, tatweel etc. and count them
-    /// </summary>
-    /// <param name="srch"></param>
-    /// <param name="w"></param>
-    /// <param name="v"></param>
-    /// <param name="words_length"></param>
-    /// <param name="wordcount"></param>
-    /// <param name="loc"></param>
-    /// <param name="wordLength"></param>
-    /// <returns></returns>
-    private bool foundWord(string srch, string w, Verse v, int words_length, ref int wordcount, int loc, int wordLength)
-    {
-        string w_normal = normalize(w);
-        if ((w_normal.TrimStart() == srch + " ") || (w_normal.TrimStart() == srch)
-                || (w_normal.TrimEnd() == srch))
-        {                                            
-            if (words_length == 1) 
-            {
-                wordcount++;
-                CountWords(srch, v, loc, ref wordcount, wordLength);
-            }
-            return true;
-        }
-        return false;
-    }
-    /// <summary>
-    /// cound words found if one arabic word is entered
-    /// </summary>
-    /// <param name="srch"></param>
-    /// <param name="v"></param>
-    /// <param name="loc"></param>
-    /// <param name="wordcount"></param>
-    private void CountWords(string srch, Verse v, int loc, ref int wordcount, int wordLength)
-    {
-        loc += srch.Length;
-        while ((loc + wordLength) < v.verse_arabic.Length)
-        {
-            var w_next = v.verse_arabic.Substring(loc, wordLength);
-            var w_normal = normalize(w_next);
-            if ((w_normal.TrimStart() == srch + " ") || (w_normal.TrimStart() == srch))
-            {
-                wordcount++;
-            }
-            loc += 1;
-        }
     }
     /// <summary>
     ///  for Arabic words highlighting
@@ -733,5 +634,99 @@ public partial class QSearch : ContentPage, IOnPageKeyDown
             if (currentLanguage == "ar") break;
         }
         return formatted;
+    }
+
+
+    /// <summary>
+    /// search multiple words and return formatted string
+    /// </summary>
+    /// <param name="text"></param>
+    /// <param name="searchWords"></param>
+    /// <returns></returns>
+    public FormattedString HighlightText(
+    string text,
+    IEnumerable<string> searchWords)
+    {
+        var formattedString = new FormattedString();
+
+        if (string.IsNullOrEmpty(text))
+            return formattedString;
+
+        var words = searchWords
+            .Where(w => !string.IsNullOrWhiteSpace(w))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (words.Count == 0)
+        {
+            formattedString.Spans.Add(new Span
+            {
+                Text = text
+            });
+
+            return formattedString;
+        }
+
+        string pattern = string.Join("|", words.Select(Regex.Escape));
+        var matches = Regex.Matches(
+                        text,
+                        pattern,
+                        RegexOptions.IgnoreCase);
+        switch (currentLanguage)
+        {
+            case "ur":
+                words = words.Select(w => w.Normalize(NormalizationForm.FormC)).ToList();
+                string alternatives = string.Join("|", words.Select(
+                  word => Regex.Escape(word.Normalize(NormalizationForm.FormC))));
+
+                pattern =
+                    $@"(?<![\p{{L}}\p{{M}}\p{{N}}\p{{Pc}}])(?:{alternatives})(?![\p{{L}}\p{{M}}\p{{N}}\p{{Pc}}])";
+
+                string normalizedText = text.Normalize(NormalizationForm.FormC);
+                matches = Regex.Matches(
+                    normalizedText,
+                    pattern,
+                    RegexOptions.IgnoreCase);
+                text = normalizedText; // Use the normalized text for highlighting
+                break;
+            default:
+                break;
+        }
+        int position = 0;
+
+        foreach (Match match in matches)
+        {
+            // Normal text before the match
+            if (match.Index > position)
+            {
+                formattedString.Spans.Add(new Span
+                {
+                    Text = text.Substring(
+                        position,
+                        match.Index - position)
+                });
+            }
+
+            // Highlighted text
+            formattedString.Spans.Add(new Span
+            {
+                Text = match.Value,
+                BackgroundColor = Colors.Yellow,
+                TextColor = Colors.Black
+            });
+
+            position = match.Index + match.Length;
+        }
+
+        // Remaining text
+        if (position < text.Length)
+        {
+            formattedString.Spans.Add(new Span
+            {
+                Text = text.Substring(position)
+            });
+        }
+
+        return formattedString;
     }
 }

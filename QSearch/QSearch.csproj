@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿	<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+		<RuntimeIdentifiers Condition="$([MSBuild]::IsOSPlatform('windows'))">win-x64;win-x86</RuntimeIdentifiers>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<OutputType>Exe</OutputType>
 		<RootNamespace>QSearch</RootNamespace>
@@ -31,7 +32,7 @@
 		<PackageCertificateThumbprint>0879B5054AF3AE7C2F403DD0E50F8A61735B1A22</PackageCertificateThumbprint>
 		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>-->
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
 		<DebugType>portable</DebugType>
 		<Optimize>false</Optimize>
 		<WarningLevel>4</WarningLevel>
@@ -128,7 +129,7 @@
 	<ItemGroup>
 		<MauiSplashScreen Include="Resources\Splash\qssplash_splash.svg" Color="#799116" />
 	</ItemGroup>
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.19041.0'">
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows10.0.19041.0'">
 		<Content Include="$(IntermediateOutputPath)resizetizer\sp\qssplash_splashSplashScreen.scale-100.png" Link="qssplash_splashSplashScreen.png" />
 	</ItemGroup>
 	<ItemGroup>
