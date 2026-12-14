@@ -14,10 +14,10 @@
 		<ApplicationTitle>QSearch</ApplicationTitle>
 		<!-- App Identifier -->
 		<ApplicationId>com.mohdzed.qsearch</ApplicationId>
-		<ApplicationIdGuid>739d3cd0-12fe-4bd6-8400-216055e3842d</ApplicationIdGuid>
+		<ApplicationIdGuid>MoZee.43135598F423C</ApplicationIdGuid>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>2</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>3</ApplicationDisplayVersion>
 		<ApplicationVersion>0</ApplicationVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</SupportedOSPlatformVersion>
 		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
