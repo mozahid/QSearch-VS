@@ -11,6 +11,7 @@
             "project": "${workspaceFolder}/QSearch.csproj",
             "configuration": "Debug",
             "targetFramework": "net11.0-ios",
+            "device": "24455840-1A43-4F97-9432-8BEE609CFDAE",
             "preLaunchTask": "maui: Build"
         },
 
