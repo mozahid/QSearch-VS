@@ -1,4 +1,4 @@
-version=2.3
+version=2.5
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -18,12 +18,10 @@ BaseIntermediateOutputPath=obj/
 BaseOutputPath=bin/
 DebugSymbols=true
 HotReloadBrowserToolsEnabled=false
-MaxSupportedLangVersion=14.0
 Optimize=false
 ProjectAssetsFile=<PATH>obj/project.assets.json
 RootNamespace=QSearch
 TargetFrameworkIdentifier=.NETCoreApp
-TargetFrameworkVersion=v10.0
 
 [commandLineArguments]
 /noconfig
@@ -32,7 +30,6 @@ TargetFrameworkVersion=v10.0
 /fullpaths
 /nostdlib+
 /errorreport:prompt
-/warn:10
 /highentropyva+
 /debug+
 /debug:portable
@@ -41,7 +38,6 @@ TargetFrameworkVersion=v10.0
 /warnaserror-
 /utf8output
 /deterministic+
-/langversion:14.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
@@ -79,9 +75,6 @@ RSurah2.xaml.cs
 SurahBM.xaml.cs
 SurahGoto.xaml.cs
 TranslationOption.xaml.cs
-
-[frameworkPacks]
-Microsoft.NETCore.App.Ref
 
 [sdkAnalyzerPacks]
 Microsoft.NET.ILLink.Tasks
@@ -127,8 +120,6 @@ MauiAssets
 MauiCore
 MauiEssentials
 MauiSingleProject
-Microsoft.Maui.Core.Version.10.0.10
-Microsoft.Maui.Workload.Version.10.0.20
 Mobile
 Msix
 NativeAOT
@@ -144,9 +135,460 @@ language=C#
 primary
 
 [sliceDimensions]
+TargetFramework=net11.0-android
+
+[properties]
+EnableHotReloadInRuntimeConfigDevFile=true
+IntermediateOutputPath=obj/Debug/net11.0-android/
+MaxSupportedLangVersion=15.0
+OutputType=Library
+TargetFramework=net11.0-android
+TargetFrameworkVersion=v11.0
+TargetPath=<PATH>bin/Debug/net11.0-android/QSearch.dll
+TemporaryDependencyNodeTargetIdentifier=net11.0-android
+
+[commandLineArguments]
+/nowarn:1701,1702,IDE1006,CS1573,CS1591,1701,1702,8002
+/warn:11
+/doc:obj/Debug/net11.0-android/QSearch.xml
+/define:TRACE;DEBUG;__XAMARIN_ANDROID_v1_0__;__MOBILE__;__ANDROID__;__ANDROID_1__;__ANDROID_2__;__ANDROID_3__;__ANDROID_4__;__ANDROID_5__;__ANDROID_6__;__ANDROID_7__;__ANDROID_8__;__ANDROID_9__;__ANDROID_10__;__ANDROID_11__;__ANDROID_12__;__ANDROID_13__;__ANDROID_14__;__ANDROID_15__;__ANDROID_16__;__ANDROID_17__;__ANDROID_18__;__ANDROID_19__;__ANDROID_20__;__ANDROID_21__;__ANDROID_22__;__ANDROID_23__;__ANDROID_24__;__ANDROID_25__;__ANDROID_26__;__ANDROID_27__;__ANDROID_28__;__ANDROID_29__;__ANDROID_30__;__ANDROID_31__;__ANDROID_32__;__ANDROID_33__;__ANDROID_34__;__ANDROID_35__;__ANDROID_36__;__ANDROID_37__;__ANDROID_36_1__;NET;NET11_0;NETCOREAPP;ANDROID;ANDROID37_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NET11_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;ANDROID24_0_OR_GREATER;ANDROID25_0_OR_GREATER;ANDROID26_0_OR_GREATER;ANDROID27_0_OR_GREATER;ANDROID28_0_OR_GREATER;ANDROID29_0_OR_GREATER;ANDROID30_0_OR_GREATER;ANDROID31_0_OR_GREATER;ANDROID32_0_OR_GREATER;ANDROID33_0_OR_GREATER;ANDROID34_0_OR_GREATER;ANDROID35_0_OR_GREATER;ANDROID36_0_OR_GREATER;ANDROID36_1_OR_GREATER;ANDROID37_0_OR_GREATER
+/features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated"
+/out:obj/Debug/net11.0-android/QSearch.dll
+/target:library
+/langversion:15.0
+
+[sourceFiles]
+obj/Debug/net11.0-android/
+ .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+ QSearch.AssemblyInfo.cs
+ QSearch.GlobalUsings.g.cs
+ Sentry.Attributes.cs
+ __Microsoft.Android.Resource.Designer.cs
+Platforms/Android/
+ ArabicTextLayout.cs
+ MainActivity.cs
+ MainApplication.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
+
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Logging.Generators.dll
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Options.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
+[metadataReferences]
+<DOTNET>/packs/Microsoft.Android.Ref.37/37.2.65/ref/net11.0/
+ Java.Interop.dll
+ Mono.Android.dll
+ Mono.Android.Export.dll
+ Mono.Android.Runtime.dll
+<NUGET>/
+ communitytoolkit.maui.core/18.0.0/lib/net11.0-android37.0/CommunityToolkit.Maui.Core.dll
+ communitytoolkit.maui/18.0.0/lib/net11.0-android37.0/CommunityToolkit.Maui.dll
+ communitytoolkit.mvvm/8.4.2/lib/net8.0/CommunityToolkit.Mvvm.dll
+ googlegson/2.14.0.1/lib/net10.0-android36.0/GoogleGson.dll
+ k4os.compression.lz4/1.3.6/lib/net6.0/K4os.Compression.LZ4.dll
+ microsoft.extensions.configuration.binder/11.0.0/lib/net11.0/Microsoft.Extensions.Configuration.Binder.dll
+ microsoft.extensions.configuration/11.0.1/lib/net11.0/Microsoft.Extensions.Configuration.dll
+ microsoft.extensions.dependencyinjection/11.0.1/lib/net11.0/Microsoft.Extensions.DependencyInjection.dll
+ microsoft.extensions.diagnostics/11.0.0/lib/net11.0/Microsoft.Extensions.Diagnostics.dll
+ microsoft.extensions.http/11.0.0/lib/net11.0/Microsoft.Extensions.Http.dll
+ microsoft.extensions.logging.configuration/11.0.0/lib/net11.0/Microsoft.Extensions.Logging.Configuration.dll
+ microsoft.extensions.logging.debug/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.Debug.dll
+ microsoft.extensions.logging/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.dll
+ microsoft.extensions.options.configurationextensions/11.0.0/lib/net11.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+ microsoft.maui.controls.core/11.0.20/lib/net11.0-android37.0/Microsoft.Maui.Controls.dll
+ microsoft.maui.controls.xaml/11.0.20/lib/net11.0-android37.0/Microsoft.Maui.Controls.Xaml.dll
+ microsoft.maui.core/11.0.20/lib/net11.0-android37.0/Microsoft.Maui.dll
+ microsoft.maui.essentials/11.0.20/lib/net11.0-android37.0/Microsoft.Maui.Essentials.dll
+ microsoft.maui.graphics/11.0.20/lib/net11.0-android37.0/Microsoft.Maui.Graphics.dll
+ sentry.android.assemblyreader/7.1.0/lib/net11.0/Sentry.Android.AssemblyReader.dll
+ sentry.bindings.android/7.1.0/lib/net11.0-android37.0/Sentry.Bindings.Android.dll
+ sentry.extensions.logging/7.1.0/lib/net11.0/Sentry.Extensions.Logging.dll
+ sentry.maui/7.1.0/lib/net11.0-android37.0/Sentry.Maui.dll
+ sentry/7.1.0/lib/net11.0-android37.0/Sentry.dll
+ sqlite-net-pcl/1.11.285/lib/net8.0/SQLite-net.dll
+ sqlitepclraw.config.e_sqlite3/3.0.5/lib/net8.0/SQLitePCLRaw.batteries_v2.dll
+ sqlitepclraw.core/3.0.5/lib/net8.0/SQLitePCLRaw.core.dll
+ sqlitepclraw.provider.e_sqlite3/3.0.5/lib/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll
+ xamarin.android.glide.annotations/5.0.7.1/lib/net10.0-android36.0/Xamarin.Android.Glide.Annotations.dll
+ xamarin.android.glide.disklrucache/5.0.7.1/lib/net10.0-android36.0/Xamarin.Android.Glide.DiskLruCache.dll
+ xamarin.android.glide.gifdecoder/5.0.7.1/lib/net10.0-android36.0/Xamarin.Android.Glide.GifDecoder.dll
+ xamarin.android.glide/5.0.7.1/lib/net10.0-android36.0/Xamarin.Android.Glide.dll
+ xamarin.androidx.activity.ktx/1.13.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.Activity.Ktx.dll
+ xamarin.androidx.activity/1.13.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.Activity.dll
+ xamarin.androidx.annotation.experimental/1.6.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.Experimental.dll
+ xamarin.androidx.annotation.jvm/1.11.0/lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.Jvm.dll
+ xamarin.androidx.annotation/1.11.0/lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.dll
+ xamarin.androidx.appcompat.appcompatresources/1.7.1.4/lib/net10.0-android36.0/Xamarin.AndroidX.AppCompat.AppCompatResources.dll
+ xamarin.androidx.appcompat/1.7.1.4/lib/net10.0-android36.0/Xamarin.AndroidX.AppCompat.dll
+ xamarin.androidx.arch.core.common/2.2.0.21/lib/net10.0-android36.0/Xamarin.AndroidX.Arch.Core.Common.dll
+ xamarin.androidx.arch.core.runtime/2.2.0.21/lib/net10.0-android36.0/Xamarin.AndroidX.Arch.Core.Runtime.dll
+ xamarin.androidx.biometric/1.1.0.33/lib/net10.0-android36.0/Xamarin.AndroidX.Biometric.dll
+ xamarin.androidx.browser/1.10.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.Browser.dll
+ xamarin.androidx.cardview/1.0.0.39/lib/net10.0-android36.0/Xamarin.AndroidX.CardView.dll
+ xamarin.androidx.collection.jvm/1.7.0/lib/net10.0-android36.0/Xamarin.AndroidX.Collection.Jvm.dll
+ xamarin.androidx.collection.ktx/1.7.0/lib/net10.0-android36.0/Xamarin.AndroidX.Collection.Ktx.dll
+ xamarin.androidx.collection/1.7.0/lib/net10.0-android36.0/Xamarin.AndroidX.Collection.dll
+ xamarin.androidx.concurrent.futures/1.3.0.4/lib/net10.0-android36.0/Xamarin.AndroidX.Concurrent.Futures.dll
+ xamarin.androidx.constraintlayout.core/1.1.1.6/lib/net10.0-android36.0/Xamarin.AndroidX.ConstraintLayout.Core.dll
+ xamarin.androidx.constraintlayout/2.2.1.6/lib/net10.0-android36.0/Xamarin.AndroidX.ConstraintLayout.dll
+ xamarin.androidx.coordinatorlayout/1.3.0.6/lib/net10.0-android36.0/Xamarin.AndroidX.CoordinatorLayout.dll
+ xamarin.androidx.core.core.ktx/1.19.1/lib/net10.0-android36.0/Xamarin.AndroidX.Core.Core.Ktx.dll
+ xamarin.androidx.core.viewtree/1.0.0.6/lib/net10.0-android36.0/Xamarin.AndroidX.Core.ViewTree.dll
+ xamarin.androidx.core/1.19.1/lib/net10.0-android36.0/Xamarin.AndroidX.Core.dll
+ xamarin.androidx.credentials/1.6.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.Credentials.dll
+ xamarin.androidx.cursoradapter/1.0.0.37/lib/net10.0-android36.0/Xamarin.AndroidX.CursorAdapter.dll
+ xamarin.androidx.customview.poolingcontainer/1.1.0.4/lib/net10.0-android36.0/Xamarin.AndroidX.CustomView.PoolingContainer.dll
+ xamarin.androidx.customview/1.2.0.4/lib/net10.0-android36.0/Xamarin.AndroidX.CustomView.dll
+ xamarin.androidx.drawerlayout/1.2.0.21/lib/net10.0-android36.0/Xamarin.AndroidX.DrawerLayout.dll
+ xamarin.androidx.dynamicanimation/1.1.0.6/lib/net10.0-android36.0/Xamarin.AndroidX.DynamicAnimation.dll
+ xamarin.androidx.emoji2.viewshelper/1.6.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Emoji2.ViewsHelper.dll
+ xamarin.androidx.emoji2/1.6.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Emoji2.dll
+ xamarin.androidx.exifinterface/1.4.2.3/lib/net10.0-android36.0/Xamarin.AndroidX.ExifInterface.dll
+ xamarin.androidx.fragment.ktx/1.8.9.4/lib/net10.0-android36.0/Xamarin.AndroidX.Fragment.Ktx.dll
+ xamarin.androidx.fragment/1.8.9.3/lib/net10.0-android36.0/Xamarin.AndroidX.Fragment.dll
+ xamarin.androidx.graphics.shapes.android/1.1.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Graphics.Shapes.Android.dll
+ xamarin.androidx.graphics.shapes/1.1.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Graphics.Shapes.dll
+ xamarin.androidx.interpolator/1.0.0.37/lib/net10.0-android36.0/Xamarin.AndroidX.Interpolator.dll
+ xamarin.androidx.lifecycle.common.java8/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Common.Java8.dll
+ xamarin.androidx.lifecycle.common.jvm/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Common.Jvm.dll
+ xamarin.androidx.lifecycle.common/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Common.dll
+ xamarin.androidx.lifecycle.livedata.core.ktx/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.dll
+ xamarin.androidx.lifecycle.livedata.core/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.Core.dll
+ xamarin.androidx.lifecycle.livedata/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.dll
+ xamarin.androidx.lifecycle.process/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Process.dll
+ xamarin.androidx.lifecycle.runtime.android/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Android.dll
+ xamarin.androidx.lifecycle.runtime.ktx.android/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.dll
+ xamarin.androidx.lifecycle.runtime.ktx/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.dll
+ xamarin.androidx.lifecycle.runtime/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.dll
+ xamarin.androidx.lifecycle.viewmodel.android/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.Android.dll
+ xamarin.androidx.lifecycle.viewmodel.ktx/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.dll
+ xamarin.androidx.lifecycle.viewmodel/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.dll
+ xamarin.androidx.lifecycle.viewmodelsavedstate.android/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.dll
+ xamarin.androidx.lifecycle.viewmodelsavedstate/2.11.1/lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.dll
+ xamarin.androidx.loader/1.1.0.37/lib/net10.0-android36.0/Xamarin.AndroidX.Loader.dll
+ xamarin.androidx.navigation.common.android/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Common.Android.dll
+ xamarin.androidx.navigation.common/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Common.dll
+ xamarin.androidx.navigation.fragment/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Fragment.dll
+ xamarin.androidx.navigation.runtime.android/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Runtime.Android.dll
+ xamarin.androidx.navigation.runtime/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Runtime.dll
+ xamarin.androidx.navigation.ui/2.9.8.1/lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.UI.dll
+ xamarin.androidx.navigationevent.android/1.1.2.1/lib/net10.0-android36.0/Xamarin.AndroidX.NavigationEvent.Android.dll
+ xamarin.androidx.navigationevent/1.1.2.1/lib/net10.0-android36.0/Xamarin.AndroidX.NavigationEvent.dll
+ xamarin.androidx.profileinstaller.profileinstaller/1.4.1.8/lib/net10.0-android36.0/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.dll
+ xamarin.androidx.recyclerview/1.4.0.6/lib/net10.0-android36.0/Xamarin.AndroidX.RecyclerView.dll
+ xamarin.androidx.resourceinspection.annotation/1.0.1.25/lib/net10.0-android36.0/Xamarin.AndroidX.ResourceInspection.Annotation.dll
+ xamarin.androidx.savedstate.savedstate.android/1.5.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.SavedState.Android.dll
+ xamarin.androidx.savedstate.savedstate.ktx/1.5.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.SavedState.Ktx.dll
+ xamarin.androidx.savedstate/1.5.0.1/lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.dll
+ xamarin.androidx.security.securitycrypto/1.1.0.4-alpha07/lib/net10.0-android36.0/Xamarin.AndroidX.Security.SecurityCrypto.dll
+ xamarin.androidx.slidingpanelayout/1.2.0.25/lib/net10.0-android36.0/Xamarin.AndroidX.SlidingPaneLayout.dll
+ xamarin.androidx.startup.startupruntime/1.2.0.8/lib/net10.0-android36.0/Xamarin.AndroidX.Startup.StartupRuntime.dll
+ xamarin.androidx.swiperefreshlayout/1.2.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.SwipeRefreshLayout.dll
+ xamarin.androidx.tracing.tracing.android/2.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Tracing.Tracing.Android.dll
+ xamarin.androidx.tracing.tracing/2.0.3/lib/net10.0-android36.0/Xamarin.AndroidX.Tracing.Tracing.dll
+ xamarin.androidx.transition/1.7.0.2/lib/net10.0-android36.0/Xamarin.AndroidX.Transition.dll
+ xamarin.androidx.vectordrawable.animated/1.2.0.11/lib/net10.0-android36.0/Xamarin.AndroidX.VectorDrawable.Animated.dll
+ xamarin.androidx.vectordrawable/1.2.0.11/lib/net10.0-android36.0/Xamarin.AndroidX.VectorDrawable.dll
+ xamarin.androidx.versionedparcelable/1.2.1.6/lib/net10.0-android36.0/Xamarin.AndroidX.VersionedParcelable.dll
+ xamarin.androidx.viewpager/1.1.0.7/lib/net10.0-android36.0/Xamarin.AndroidX.ViewPager.dll
+ xamarin.androidx.viewpager2/1.1.0.11/lib/net10.0-android36.0/Xamarin.AndroidX.ViewPager2.dll
+ xamarin.androidx.window.windowcore.jvm/1.5.1.3/lib/net10.0-android36.0/Xamarin.AndroidX.Window.WindowCore.Jvm.dll
+ xamarin.androidx.window.windowcore/1.5.1.3/lib/net10.0-android36.0/Xamarin.AndroidX.Window.WindowCore.dll
+ xamarin.androidx.window/1.5.1.3/lib/net10.0-android36.0/Xamarin.AndroidX.Window.dll
+ xamarin.google.android.material/1.14.0.5/lib/net10.0-android36.0/Xamarin.Google.Android.Material.dll
+ xamarin.google.code.findbugs.jsr305/3.0.2.24/lib/net10.0-android36.0/Jsr305Binding.dll
+ xamarin.google.crypto.tink.android/1.22.0.1/lib/net10.0-android36.0/Xamarin.Google.Crypto.Tink.Android.dll
+ xamarin.google.errorprone.annotations/2.50.0.1/lib/net10.0-android36.0/Xamarin.Google.ErrorProne.Annotations.dll
+ xamarin.google.guava.listenablefuture/1.0.0.32/lib/net10.0-android36.0/Xamarin.Google.Guava.ListenableFuture.dll
+ xamarin.jetbrains.annotations/26.1.0.2/lib/net10.0-android36.0/Xamarin.Jetbrains.Annotations.dll
+ xamarin.jspecify/1.0.1/lib/net10.0-android36.0/Xamarin.JSpecify.dll
+ xamarin.kotlin.stdlib.jdk7/2.2.20/lib/net10.0-android36.0/Xamarin.Kotlin.StdLib.Jdk7.dll
+ xamarin.kotlin.stdlib.jdk8/2.2.20/lib/net10.0-android36.0/Xamarin.Kotlin.StdLib.Jdk8.dll
+ xamarin.kotlin.stdlib/2.4.21/lib/net10.0-android36.0/Xamarin.Kotlin.StdLib.dll
+ xamarin.kotlinx.atomicfu.jvm/0.33.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.AtomicFU.Jvm.dll
+ xamarin.kotlinx.atomicfu/0.33.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.AtomicFU.dll
+ xamarin.kotlinx.coroutines.android/1.11.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Android.dll
+ xamarin.kotlinx.coroutines.core.jvm/1.11.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Core.Jvm.dll
+ xamarin.kotlinx.coroutines.core/1.11.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Core.dll
+ xamarin.kotlinx.serialization.core.jvm/1.13.0/lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.Jvm.dll
+ xamarin.kotlinx.serialization.core/1.13.0/lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.dll
+obj/Debug/net11.0-android/_Microsoft.Android.Resource.Designer.dll
+
+[analyzerReferences]
+<DOTNET>/packs/Microsoft.Android.Ref.37/37.2.65/analyzers/dotnet/cs/Microsoft.Android.Sdk.Analysis.dll
+<NUGET>/
+ communitytoolkit.maui/18.0.0/analyzers/dotnet/cs/
+  CommunityToolkit.Maui.Analyzers.CodeFixes.dll
+  CommunityToolkit.Maui.Analyzers.dll
+  CommunityToolkit.Maui.SourceGenerators.dll
+ communitytoolkit.mvvm/8.4.2/analyzers/dotnet/roslyn5.0/cs/
+  CommunityToolkit.Mvvm.CodeFixers.dll
+  CommunityToolkit.Mvvm.SourceGenerators.dll
+ microsoft.maui.controls.build.tasks/11.0.20/buildTransitive/netstandard2.0/
+  Microsoft.Maui.Controls.BindingSourceGen.dll
+  Microsoft.Maui.Controls.SourceGen.dll
+  Microsoft.Maui.Core.HybridWebViewSourceGen.dll
+ sentry/7.1.0/analyzers/dotnet/roslyn4.3/cs/Sentry.Compiler.Extensions.dll
+
+[analyzerConfigFiles]
+obj/Debug/net11.0-android/QSearch.GeneratedMSBuildEditorConfig.editorconfig
+
+[capabilities]
+Android
+AndroidApplication
+HotReloadWebSockets
+Microsoft.Maui.Core.Version.11.0.20
+Microsoft.Maui.Workload.Version.11.0.0
+RuntimeEnvironmentVariableSupport
+
+---
+
+[project]
+language=C#
+
+[sliceDimensions]
+TargetFramework=net11.0-ios
+
+[properties]
+EnableHotReloadInRuntimeConfigDevFile=true
+IntermediateOutputPath=obj/Debug/net11.0-ios/iossimulator-arm64/
+MaxSupportedLangVersion=15.0
+OutputType=Exe
+StartupHookSupport=true
+TargetFramework=net11.0-ios
+TargetFrameworkVersion=v11.0
+TargetPath=<PATH>bin/Debug/net11.0-ios/iossimulator-arm64/QSearch.dll
+TargetRefPath=<PATH>obj/Debug/net11.0-ios/iossimulator-arm64/ref/QSearch.dll
+TemporaryDependencyNodeTargetIdentifier=net11.0-ios
+
+[commandLineArguments]
+/nowarn:1701,1702,IDE1006,1701,1702,8002
+/warn:11
+/define:__IOS__;__MOBILE__;__UNIFIED__;TRACE;DEBUG;NET;NET11_0;NETCOREAPP;IOS;IOS27_3;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NET11_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;IOS10_0_OR_GREATER;IOS10_1_OR_GREATER;IOS10_2_OR_GREATER;IOS11_0_OR_GREATER;IOS11_1_OR_GREATER;IOS11_2_OR_GREATER;IOS11_3_OR_GREATER;IOS11_4_OR_GREATER;IOS12_0_OR_GREATER;IOS12_1_OR_GREATER;IOS12_2_OR_GREATER;IOS12_3_OR_GREATER;IOS12_4_OR_GREATER;IOS13_0_OR_GREATER;IOS13_1_OR_GREATER;IOS13_2_OR_GREATER;IOS13_3_OR_GREATER;IOS13_4_OR_GREATER;IOS13_5_OR_GREATER;IOS13_6_OR_GREATER;IOS14_0_OR_GREATER;IOS14_1_OR_GREATER;IOS14_2_OR_GREATER;IOS14_3_OR_GREATER;IOS14_4_OR_GREATER;IOS14_5_OR_GREATER;IOS15_0_OR_GREATER;IOS15_2_OR_GREATER;IOS15_4_OR_GREATER;IOS16_0_OR_GREATER;IOS16_1_OR_GREATER;IOS16_2_OR_GREATER;IOS16_4_OR_GREATER;IOS17_0_OR_GREATER;IOS17_2_OR_GREATER;IOS17_4_OR_GREATER;IOS17_5_OR_GREATER;IOS18_0_OR_GREATER;IOS18_1_OR_GREATER;IOS18_2_OR_GREATER;IOS18_3_OR_GREATER;IOS18_4_OR_GREATER;IOS18_5_OR_GREATER;IOS26_0_OR_GREATER;IOS26_1_OR_GREATER;IOS26_2_OR_GREATER;IOS26_4_OR_GREATER;IOS26_5_OR_GREATER;IOS27_0_OR_GREATER;IOS27_1_OR_GREATER;IOS27_2_OR_GREATER;IOS27_3_OR_GREATER
+/features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated"
+/out:obj/Debug/net11.0-ios/iossimulator-arm64/QSearch.dll
+/refout:obj/Debug/net11.0-ios/iossimulator-arm64/refint/QSearch.dll
+/target:exe
+/langversion:15.0
+
+[sourceFiles]
+obj/Debug/net11.0-ios/iossimulator-arm64/
+ .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+ QSearch.AssemblyInfo.cs
+ QSearch.GlobalUsings.g.cs
+ QSearch.nfloat.g.cs
+ Sentry.Attributes.cs
+Platforms/iOS/
+ AppDelegate.cs
+ ArabicTextLayout.cs
+ Program.cs
+ SceneDelegate.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
+
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Logging.Generators.dll
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Options.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
+[metadataReferences]
+<DOTNET>/packs/Microsoft.iOS.Ref.net11.0_27.3/27.3.11109/ref/net11.0/Microsoft.iOS.dll
+<NUGET>/
+ communitytoolkit.maui.core/18.0.0/lib/net11.0-ios27.2/CommunityToolkit.Maui.Core.dll
+ communitytoolkit.maui/18.0.0/lib/net11.0-ios27.2/CommunityToolkit.Maui.dll
+ communitytoolkit.mvvm/8.4.2/lib/net8.0/CommunityToolkit.Mvvm.dll
+ microsoft.extensions.configuration.binder/11.0.0/lib/net11.0/Microsoft.Extensions.Configuration.Binder.dll
+ microsoft.extensions.configuration/11.0.1/lib/net11.0/Microsoft.Extensions.Configuration.dll
+ microsoft.extensions.dependencyinjection/11.0.1/lib/net11.0/Microsoft.Extensions.DependencyInjection.dll
+ microsoft.extensions.diagnostics/11.0.0/lib/net11.0/Microsoft.Extensions.Diagnostics.dll
+ microsoft.extensions.http/11.0.0/lib/net11.0/Microsoft.Extensions.Http.dll
+ microsoft.extensions.logging.configuration/11.0.0/lib/net11.0/Microsoft.Extensions.Logging.Configuration.dll
+ microsoft.extensions.logging.debug/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.Debug.dll
+ microsoft.extensions.logging/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.dll
+ microsoft.extensions.options.configurationextensions/11.0.0/lib/net11.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+ microsoft.maui.controls.core/11.0.20/lib/net11.0-ios27.0/Microsoft.Maui.Controls.dll
+ microsoft.maui.controls.xaml/11.0.20/lib/net11.0-ios27.0/Microsoft.Maui.Controls.Xaml.dll
+ microsoft.maui.core/11.0.20/lib/net11.0-ios27.0/Microsoft.Maui.dll
+ microsoft.maui.essentials/11.0.20/lib/net11.0-ios27.0/Microsoft.Maui.Essentials.dll
+ microsoft.maui.graphics/11.0.20/lib/net11.0-ios27.0/Microsoft.Maui.Graphics.dll
+ sentry.bindings.cocoa/7.1.0/lib/net10.0-ios26.0/Sentry.Bindings.Cocoa.dll
+ sentry.extensions.logging/7.1.0/lib/net11.0/Sentry.Extensions.Logging.dll
+ sentry.maui/7.1.0/lib/net11.0-ios27.2/Sentry.Maui.dll
+ sentry/7.1.0/lib/net11.0-ios27.2/Sentry.dll
+ sqlite-net-pcl/1.11.285/lib/net8.0-ios18.0/SQLite-net.dll
+ sqlitepclraw.config.e_sqlite3/3.0.5/lib/net10.0-ios26.0/SQLitePCLRaw.batteries_v2.dll
+ sqlitepclraw.core/3.0.5/lib/net8.0/SQLitePCLRaw.core.dll
+ sqlitepclraw.provider.internal/3.0.5/lib/net8.0/SQLitePCLRaw.provider.internal.dll
+ sqlitepclraw.provider.sqlite3/3.0.3/lib/net8.0/SQLitePCLRaw.provider.sqlite3.dll
+
+[analyzerReferences]
+<NUGET>/
+ communitytoolkit.maui/18.0.0/analyzers/dotnet/cs/
+  CommunityToolkit.Maui.Analyzers.CodeFixes.dll
+  CommunityToolkit.Maui.Analyzers.dll
+  CommunityToolkit.Maui.SourceGenerators.dll
+ communitytoolkit.mvvm/8.4.2/analyzers/dotnet/roslyn5.0/cs/
+  CommunityToolkit.Mvvm.CodeFixers.dll
+  CommunityToolkit.Mvvm.SourceGenerators.dll
+ microsoft.maui.controls.build.tasks/11.0.20/buildTransitive/netstandard2.0/
+  Microsoft.Maui.Controls.BindingSourceGen.dll
+  Microsoft.Maui.Controls.SourceGen.dll
+  Microsoft.Maui.Core.HybridWebViewSourceGen.dll
+ sentry/7.1.0/analyzers/dotnet/roslyn4.3/cs/Sentry.Compiler.Extensions.dll
+
+[analyzerConfigFiles]
+obj/Debug/net11.0-ios/iossimulator-arm64/QSearch.GeneratedMSBuildEditorConfig.editorconfig
+
+[capabilities]
+Apple
+HotReloadWebSockets
+IOSApplication
+Microsoft.Maui.Core.Version.11.0.20
+Microsoft.Maui.Workload.Version.11.0.0
+RuntimeEnvironmentVariableSupport
+
+---
+
+[project]
+language=C#
+
+[sliceDimensions]
+TargetFramework=net11.0-maccatalyst
+
+[properties]
+EnableHotReloadInRuntimeConfigDevFile=true
+IntermediateOutputPath=obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/
+MaxSupportedLangVersion=15.0
+OutputType=Exe
+StartupHookSupport=true
+TargetFramework=net11.0-maccatalyst
+TargetFrameworkVersion=v11.0
+TargetPath=<PATH>bin/Debug/net11.0-maccatalyst/maccatalyst-arm64/QSearch.dll
+TargetRefPath=<PATH>obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/ref/QSearch.dll
+TemporaryDependencyNodeTargetIdentifier=net11.0-maccatalyst
+
+[commandLineArguments]
+/nowarn:1701,1702,IDE1006,1701,1702,8002
+/warn:11
+/define:__MACCATALYST__;__IOS__;__MOBILE__;__UNIFIED__;TRACE;DEBUG;NET;NET11_0;NETCOREAPP;MACCATALYST;MACCATALYST27_3;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NET11_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;MACCATALYST13_1_OR_GREATER;MACCATALYST13_2_OR_GREATER;MACCATALYST13_3_OR_GREATER;MACCATALYST13_4_OR_GREATER;MACCATALYST13_5_OR_GREATER;MACCATALYST14_2_OR_GREATER;MACCATALYST14_3_OR_GREATER;MACCATALYST14_4_OR_GREATER;MACCATALYST14_5_OR_GREATER;MACCATALYST15_0_OR_GREATER;MACCATALYST15_2_OR_GREATER;MACCATALYST15_4_OR_GREATER;MACCATALYST16_1_OR_GREATER;MACCATALYST16_2_OR_GREATER;MACCATALYST16_4_OR_GREATER;MACCATALYST17_0_OR_GREATER;MACCATALYST17_2_OR_GREATER;MACCATALYST17_4_OR_GREATER;MACCATALYST17_5_OR_GREATER;MACCATALYST18_0_OR_GREATER;MACCATALYST18_1_OR_GREATER;MACCATALYST18_2_OR_GREATER;MACCATALYST18_3_OR_GREATER;MACCATALYST18_4_OR_GREATER;MACCATALYST18_5_OR_GREATER;MACCATALYST26_0_OR_GREATER;MACCATALYST26_1_OR_GREATER;MACCATALYST26_2_OR_GREATER;MACCATALYST26_4_OR_GREATER;MACCATALYST26_5_OR_GREATER;MACCATALYST27_0_OR_GREATER;MACCATALYST27_2_OR_GREATER;MACCATALYST27_3_OR_GREATER
+/features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated"
+/out:obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/QSearch.dll
+/refout:obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/refint/QSearch.dll
+/target:exe
+/langversion:15.0
+
+[sourceFiles]
+obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/
+ .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+ QSearch.AssemblyInfo.cs
+ QSearch.GlobalUsings.g.cs
+ QSearch.nfloat.g.cs
+ Sentry.Attributes.cs
+Platforms/MacCatalyst/
+ AppDelegate.cs
+ ArabicTextLayout.cs
+ Program.cs
+ SceneDelegate.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
+
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Logging.Generators.dll
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Options.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
+[metadataReferences]
+<DOTNET>/packs/Microsoft.MacCatalyst.Ref.net11.0_27.3/27.3.11109/ref/net11.0/Microsoft.MacCatalyst.dll
+<NUGET>/
+ communitytoolkit.maui.core/18.0.0/lib/net11.0-maccatalyst27.2/CommunityToolkit.Maui.Core.dll
+ communitytoolkit.maui/18.0.0/lib/net11.0-maccatalyst27.2/CommunityToolkit.Maui.dll
+ communitytoolkit.mvvm/8.4.2/lib/net8.0/CommunityToolkit.Mvvm.dll
+ microsoft.extensions.configuration.binder/11.0.0/lib/net11.0/Microsoft.Extensions.Configuration.Binder.dll
+ microsoft.extensions.configuration/11.0.1/lib/net11.0/Microsoft.Extensions.Configuration.dll
+ microsoft.extensions.dependencyinjection/11.0.1/lib/net11.0/Microsoft.Extensions.DependencyInjection.dll
+ microsoft.extensions.diagnostics/11.0.0/lib/net11.0/Microsoft.Extensions.Diagnostics.dll
+ microsoft.extensions.http/11.0.0/lib/net11.0/Microsoft.Extensions.Http.dll
+ microsoft.extensions.logging.configuration/11.0.0/lib/net11.0/Microsoft.Extensions.Logging.Configuration.dll
+ microsoft.extensions.logging.debug/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.Debug.dll
+ microsoft.extensions.logging/11.0.1/lib/net11.0/Microsoft.Extensions.Logging.dll
+ microsoft.extensions.options.configurationextensions/11.0.0/lib/net11.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+ microsoft.maui.controls.core/11.0.20/lib/net11.0-maccatalyst27.0/Microsoft.Maui.Controls.dll
+ microsoft.maui.controls.xaml/11.0.20/lib/net11.0-maccatalyst27.0/Microsoft.Maui.Controls.Xaml.dll
+ microsoft.maui.core/11.0.20/lib/net11.0-maccatalyst27.0/Microsoft.Maui.dll
+ microsoft.maui.essentials/11.0.20/lib/net11.0-maccatalyst27.0/Microsoft.Maui.Essentials.dll
+ microsoft.maui.graphics/11.0.20/lib/net11.0-maccatalyst27.0/Microsoft.Maui.Graphics.dll
+ sentry.bindings.cocoa/7.1.0/lib/net10.0-maccatalyst26.0/Sentry.Bindings.Cocoa.dll
+ sentry.extensions.logging/7.1.0/lib/net11.0/Sentry.Extensions.Logging.dll
+ sentry.maui/7.1.0/lib/net11.0-maccatalyst27.2/Sentry.Maui.dll
+ sentry/7.1.0/lib/net11.0-maccatalyst27.2/Sentry.dll
+ sqlite-net-pcl/1.11.285/lib/net8.0/SQLite-net.dll
+ sqlitepclraw.config.e_sqlite3/3.0.5/lib/net10.0-maccatalyst26.0/SQLitePCLRaw.batteries_v2.dll
+ sqlitepclraw.core/3.0.5/lib/net8.0/SQLitePCLRaw.core.dll
+ sqlitepclraw.provider.e_sqlite3/3.0.5/lib/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll
+
+[analyzerReferences]
+<NUGET>/
+ communitytoolkit.maui/18.0.0/analyzers/dotnet/cs/
+  CommunityToolkit.Maui.Analyzers.CodeFixes.dll
+  CommunityToolkit.Maui.Analyzers.dll
+  CommunityToolkit.Maui.SourceGenerators.dll
+ communitytoolkit.mvvm/8.4.2/analyzers/dotnet/roslyn5.0/cs/
+  CommunityToolkit.Mvvm.CodeFixers.dll
+  CommunityToolkit.Mvvm.SourceGenerators.dll
+ microsoft.maui.controls.build.tasks/11.0.20/buildTransitive/netstandard2.0/
+  Microsoft.Maui.Controls.BindingSourceGen.dll
+  Microsoft.Maui.Controls.SourceGen.dll
+  Microsoft.Maui.Core.HybridWebViewSourceGen.dll
+ sentry/7.1.0/analyzers/dotnet/roslyn4.3/cs/Sentry.Compiler.Extensions.dll
+
+[analyzerConfigFiles]
+obj/Debug/net11.0-maccatalyst/maccatalyst-arm64/QSearch.GeneratedMSBuildEditorConfig.editorconfig
+
+[capabilities]
+Apple
+HotReloadWebSockets
+MacCatalystApplication
+Microsoft.Maui.Core.Version.11.0.20
+Microsoft.Maui.Workload.Version.11.0.0
+RuntimeEnvironmentVariableSupport
+
+---
+
+[project]
+language=C#
+
+[sliceDimensions]
 TargetFramework=net10.0-android
 
 [properties]
+MaxSupportedLangVersion=14.0
+TargetFrameworkVersion=v10.0
 IntermediateOutputPath=obj/Debug/net10.0-android/
 OutputType=Library
 TargetFramework=net10.0-android
@@ -154,6 +596,8 @@ TargetPath=<PATH>bin/Debug/net10.0-android/QSearch.dll
 TemporaryDependencyNodeTargetIdentifier=net10.0-android
 
 [commandLineArguments]
+/warn:10
+/langversion:14.0
 /nowarn:1701,1702,IDE1006,CS1573,CS1591,1701,1702,8002
 /doc:bin/Debug/net10.0-android/QSearch.xml
 /define:TRACE;DEBUG;NET;NET10_0;NETCOREAPP;ANDROID;ANDROID36_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;ANDROID21_0_OR_GREATER;ANDROID22_0_OR_GREATER;ANDROID23_0_OR_GREATER;ANDROID24_0_OR_GREATER;ANDROID25_0_OR_GREATER;ANDROID26_0_OR_GREATER;ANDROID27_0_OR_GREATER;ANDROID28_0_OR_GREATER;ANDROID29_0_OR_GREATER;ANDROID30_0_OR_GREATER;ANDROID31_0_OR_GREATER;ANDROID32_0_OR_GREATER;ANDROID33_0_OR_GREATER;ANDROID34_0_OR_GREATER;ANDROID35_0_OR_GREATER;ANDROID36_0_OR_GREATER;__XAMARIN_ANDROID_v1_0__;__MOBILE__;__ANDROID__;__ANDROID_1__;__ANDROID_2__;__ANDROID_3__;__ANDROID_4__;__ANDROID_5__;__ANDROID_6__;__ANDROID_7__;__ANDROID_8__;__ANDROID_9__;__ANDROID_10__;__ANDROID_11__;__ANDROID_12__;__ANDROID_13__;__ANDROID_14__;__ANDROID_15__;__ANDROID_16__;__ANDROID_17__;__ANDROID_18__;__ANDROID_19__;__ANDROID_20__;__ANDROID_21__;__ANDROID_22__;__ANDROID_23__;__ANDROID_24__;__ANDROID_25__;__ANDROID_26__;__ANDROID_27__;__ANDROID_28__;__ANDROID_29__;__ANDROID_30__;__ANDROID_31__;__ANDROID_32__;__ANDROID_33__;__ANDROID_34__;__ANDROID_35__;__ANDROID_36__
@@ -172,6 +616,9 @@ Platforms/Android/
  ArabicTextLayout.cs
  MainActivity.cs
  MainApplication.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
 
 [metadataReferences]
 <DOTNET>/packs/Microsoft.Android.Ref.36/36.1.53/ref/net10.0/
@@ -334,6 +781,8 @@ obj/Debug/net10.0-android/designtime/_Microsoft.Android.Resource.Designer.dll
 obj/Debug/net10.0-android/QSearch.GeneratedMSBuildEditorConfig.editorconfig
 
 [capabilities]
+Microsoft.Maui.Core.Version.10.0.10
+Microsoft.Maui.Workload.Version.10.0.20
 Android
 AndroidApplication
 HotReloadWebSockets
@@ -348,6 +797,8 @@ language=C#
 TargetFramework=net10.0-ios
 
 [properties]
+MaxSupportedLangVersion=14.0
+TargetFrameworkVersion=v10.0
 IntermediateOutputPath=obj/Debug/net10.0-ios/iossimulator-x64/
 MetadataUpdaterSupport=false
 OutputType=Exe
@@ -359,6 +810,8 @@ TargetRefPath=<PATH>obj/Debug/net10.0-ios/iossimulator-x64/ref/QSearch.dll
 TemporaryDependencyNodeTargetIdentifier=net10.0-ios
 
 [commandLineArguments]
+/warn:10
+/langversion:14.0
 /nowarn:1701,1702,IDE1006,IL2121,1701,1702,8002
 /define:__IOS__;__MOBILE__;__UNIFIED__;TRACE;DEBUG;NET;NET10_0;NETCOREAPP;IOS;IOS26_2;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;IOS10_0_OR_GREATER;IOS10_1_OR_GREATER;IOS10_2_OR_GREATER;IOS11_0_OR_GREATER;IOS11_1_OR_GREATER;IOS11_2_OR_GREATER;IOS11_3_OR_GREATER;IOS11_4_OR_GREATER;IOS12_0_OR_GREATER;IOS12_1_OR_GREATER;IOS12_2_OR_GREATER;IOS12_3_OR_GREATER;IOS12_4_OR_GREATER;IOS13_0_OR_GREATER;IOS13_1_OR_GREATER;IOS13_2_OR_GREATER;IOS13_3_OR_GREATER;IOS13_4_OR_GREATER;IOS13_5_OR_GREATER;IOS13_6_OR_GREATER;IOS14_0_OR_GREATER;IOS14_1_OR_GREATER;IOS14_2_OR_GREATER;IOS14_3_OR_GREATER;IOS14_4_OR_GREATER;IOS14_5_OR_GREATER;IOS15_0_OR_GREATER;IOS15_2_OR_GREATER;IOS15_4_OR_GREATER;IOS16_0_OR_GREATER;IOS16_1_OR_GREATER;IOS16_2_OR_GREATER;IOS16_4_OR_GREATER;IOS17_0_OR_GREATER;IOS17_2_OR_GREATER;IOS17_4_OR_GREATER;IOS17_5_OR_GREATER;IOS18_0_OR_GREATER;IOS18_1_OR_GREATER;IOS18_2_OR_GREATER;IOS18_3_OR_GREATER;IOS18_4_OR_GREATER;IOS18_5_OR_GREATER;IOS26_0_OR_GREATER;IOS26_1_OR_GREATER;IOS26_2_OR_GREATER
 /features:"InterceptorsNamespaces=;Microsoft.AspNetCore.Http.Generated;Microsoft.Extensions.Configuration.Binder.SourceGeneration;Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated"
@@ -377,6 +830,9 @@ Platforms/iOS/
  AppDelegate.cs
  ArabicTextLayout.cs
  Program.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
 
 [metadataReferences]
 <DOTNET>/packs/Microsoft.iOS.Ref.net10.0_26.2/26.2.10233/ref/net10.0/Microsoft.iOS.dll
@@ -437,6 +893,8 @@ Platforms/iOS/
 obj/Debug/net10.0-ios/iossimulator-x64/QSearch.GeneratedMSBuildEditorConfig.editorconfig
 
 [capabilities]
+Microsoft.Maui.Core.Version.10.0.10
+Microsoft.Maui.Workload.Version.10.0.20
 Apple
 IOSApplication
 PublishTrimmed
@@ -450,6 +908,8 @@ language=C#
 TargetFramework=net10.0-maccatalyst
 
 [properties]
+MaxSupportedLangVersion=14.0
+TargetFrameworkVersion=v10.0
 IntermediateOutputPath=obj/Debug/net10.0-maccatalyst/maccatalyst-x64/
 OutputType=Exe
 StartupHookSupport=false
@@ -459,6 +919,8 @@ TargetRefPath=<PATH>obj/Debug/net10.0-maccatalyst/maccatalyst-x64/ref/QSearch.dl
 TemporaryDependencyNodeTargetIdentifier=net10.0-maccatalyst
 
 [commandLineArguments]
+/warn:10
+/langversion:14.0
 /nowarn:1701,1702,IDE1006,1701,1702,8002
 /define:__MACCATALYST__;__IOS__;__MOBILE__;__UNIFIED__;TRACE;DEBUG;NET;NET10_0;NETCOREAPP;MACCATALYST;MACCATALYST26_2;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;MACCATALYST13_1_OR_GREATER;MACCATALYST13_2_OR_GREATER;MACCATALYST13_3_OR_GREATER;MACCATALYST13_4_OR_GREATER;MACCATALYST13_5_OR_GREATER;MACCATALYST14_2_OR_GREATER;MACCATALYST14_3_OR_GREATER;MACCATALYST14_4_OR_GREATER;MACCATALYST14_5_OR_GREATER;MACCATALYST15_0_OR_GREATER;MACCATALYST15_2_OR_GREATER;MACCATALYST15_4_OR_GREATER;MACCATALYST16_1_OR_GREATER;MACCATALYST16_2_OR_GREATER;MACCATALYST16_4_OR_GREATER;MACCATALYST17_0_OR_GREATER;MACCATALYST17_2_OR_GREATER;MACCATALYST17_4_OR_GREATER;MACCATALYST17_5_OR_GREATER;MACCATALYST18_0_OR_GREATER;MACCATALYST18_1_OR_GREATER;MACCATALYST18_2_OR_GREATER;MACCATALYST18_3_OR_GREATER;MACCATALYST18_4_OR_GREATER;MACCATALYST18_5_OR_GREATER;MACCATALYST26_0_OR_GREATER;MACCATALYST26_1_OR_GREATER;MACCATALYST26_2_OR_GREATER
 /features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated"
@@ -477,6 +939,9 @@ Platforms/MacCatalyst/
  AppDelegate.cs
  ArabicTextLayout.cs
  Program.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
 
 [metadataReferences]
 <DOTNET>/packs/Microsoft.MacCatalyst.Ref.net10.0_26.2/26.2.10233/ref/net10.0/Microsoft.MacCatalyst.dll
@@ -535,5 +1000,7 @@ Platforms/MacCatalyst/
 obj/Debug/net10.0-maccatalyst/maccatalyst-x64/QSearch.GeneratedMSBuildEditorConfig.editorconfig
 
 [capabilities]
+Microsoft.Maui.Core.Version.10.0.10
+Microsoft.Maui.Workload.Version.10.0.20
 Apple
 MacCatalystApplication
