@@ -3,7 +3,7 @@ namespace QSearch;
 
 public partial class MiscOption : ContentPage
 {
-	TaskCompletionSource<OptionsData> _taskCompletionSource;
+	readonly TaskCompletionSource<OptionsData> _taskCompletionSource;
     public Task<OptionsData> PopupDismissedTask => _taskCompletionSource.Task;
     public OptionsData ReturnValue { get; set; }
 	public MiscOption()
@@ -11,6 +11,19 @@ public partial class MiscOption : ContentPage
 		InitializeComponent();
         _taskCompletionSource = new TaskCompletionSource<OptionsData>();
         ReturnValue = new OptionsData { option = "" };
+	}
+
+	    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+#if ANDROID
+        var currentFocus = Platform.CurrentActivity?.CurrentFocus;
+        if (currentFocus != null)
+        {
+            var inputMethodManager = (Android.Views.InputMethods.InputMethodManager?)Platform.CurrentActivity?.GetSystemService(Android.Content.Context.InputMethodService);
+            inputMethodManager?.HideSoftInputFromWindow(currentFocus.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+        }
+#endif
 		//retrieve the saved font size and color from preferences and set the slider and radio buttons accordingly
 		Color savedColor = Color.Parse(Preferences.Default.Get<string>("FontColor", "Black"));
 		if (savedColor == Colors.Black)
@@ -29,20 +42,7 @@ public partial class MiscOption : ContentPage
 		{
 			radYellow.IsChecked = true;
 		}
-		sizeSlider.Value = Preferences.Default.Get<int>("FontSize", 32);
-	}
-
-	    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-#if ANDROID
-        var currentFocus = Platform.CurrentActivity?.CurrentFocus;
-        if (currentFocus != null)
-        {
-            var inputMethodManager = (Android.Views.InputMethods.InputMethodManager?)Platform.CurrentActivity?.GetSystemService(Android.Content.Context.InputMethodService);
-            inputMethodManager?.HideSoftInputFromWindow(currentFocus.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
-        }
-#endif
+		sizeSlider.Value = Preferences.Default.Get<int>("FontSize", 28);
     }
     protected override async void OnDisappearing()
     {

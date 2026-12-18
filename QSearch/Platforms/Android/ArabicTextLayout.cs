@@ -119,9 +119,9 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
             "NotoArabic" => "NotoNaskhArabic-Regular.ttf",
             "Lateef" => "Lateef-Bold.ttf",
             "IndoPak" => "IndoPak.ttf",
-            "Qalam" or "AlQalam" => "AlQalam.ttf",
+            "Qalam"  => "AlQalam.ttf",
             "MeQuran" => "MeQuran.ttf",
-            "Uthmani" or "hafs" => "hafs.ttf",
+            "Uthmani" => "hafs.ttf",
             "Urdu" => "NotoNastaliqUrdu-VariableFont_wght.ttf",
             _ => null
         };

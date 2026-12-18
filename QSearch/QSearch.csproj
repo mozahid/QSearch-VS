@@ -89,7 +89,6 @@
 	  <AndroidSigningKeyStore>/Users/MZee/Library/Developer/Xamarin/Keystore/MyQSearch/MyQSearch.keystore</AndroidSigningKeyStore>
 	  <AndroidSigningKeyAlias>myqsearch</AndroidSigningKeyAlias>
 	  <AndroidEnableSGenConcurrent>false</AndroidEnableSGenConcurrent>
-	  <RunAOTCompilation>true</RunAOTCompilation> 
 	  <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
 	  <PublishTrimmed>true</PublishTrimmed>
 	  <StripDebugSymbols>true</StripDebugSymbols>
@@ -98,7 +97,7 @@
 	  <AndroidLinkTool>r8</AndroidLinkTool>
 	  <AndroidEnableMultiDex>True</AndroidEnableMultiDex>
 	  <EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
-	  <RuntimeIdentifiers Condition="$(TargetFramework.Contains('-android'))">android-arm64;android-arm;android-x64;android-x86</RuntimeIdentifiers>
+	  <RuntimeIdentifiers Condition="$(TargetFramework.Contains('-android'))">android-arm64;android-arm;android-x64</RuntimeIdentifiers>
 	</PropertyGroup>
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);IDE1006</NoWarn>
