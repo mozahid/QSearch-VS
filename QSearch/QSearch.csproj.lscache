@@ -159,11 +159,11 @@ TemporaryDependencyNodeTargetIdentifier=net11.0-android
 
 [sourceFiles]
 obj/Debug/net11.0-android/
- designtime/__Microsoft.Android.Resource.Designer.cs
  .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
  QSearch.AssemblyInfo.cs
  QSearch.GlobalUsings.g.cs
  Sentry.Attributes.cs
+ __Microsoft.Android.Resource.Designer.cs
 Platforms/Android/
  ArabicTextLayout.cs
  MainActivity.cs
@@ -322,7 +322,7 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  xamarin.kotlinx.coroutines.core/1.11.0.1/lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Core.dll
  xamarin.kotlinx.serialization.core.jvm/1.13.0/lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.Jvm.dll
  xamarin.kotlinx.serialization.core/1.13.0/lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.dll
-obj/Debug/net11.0-android/designtime/_Microsoft.Android.Resource.Designer.dll
+obj/Debug/net11.0-android/_Microsoft.Android.Resource.Designer.dll
 
 [analyzerReferences]
 <DOTNET>/packs/Microsoft.Android.Ref.37/37.2.65/analyzers/dotnet/cs/Microsoft.Android.Sdk.Analysis.dll
