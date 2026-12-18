@@ -255,7 +255,9 @@ public class VerseTextDrawable : IDrawable
                 lineHeight / 2);
         }
 
-        canvas.Font = new Microsoft.Maui.Graphics.Font("Sans-Serif", Convert.ToInt32(18));
+        canvas.Font = new Microsoft.Maui.Graphics.Font(
+            "Sans-Serif",
+            Microsoft.Maui.Graphics.FontWeights.Normal);
         canvas.FontSize = Convert.ToInt32(18) * 0.65f;
         canvas.FontColor = _control.TextColor;
 
@@ -445,13 +447,22 @@ public static class CanvasRtlExtensions
             sz = canvas.GetStringSize(line, font, fontSize).Width;
             canvas.DrawString(
                 line, 
-                width - sz,
+                0,
                 currentY, 
                 width, 
                 lineHeight, 
                 HorizontalAlignment.Right, 
                 VerticalAlignment.Top
             );
+            // canvas.DrawString(
+            //     line, 
+            //     width - sz,
+            //     currentY, 
+            //     width, 
+            //     lineHeight, 
+            //     HorizontalAlignment.Right, 
+            //     VerticalAlignment.Top
+            // );
 #elif IOS || MACCATALYST
             canvas.DrawString(
                 line, 
@@ -469,7 +480,7 @@ public static class CanvasRtlExtensions
             sz = canvas.GetStringSize(line, font, fontSize).Width;
             canvas.DrawString(
                 "\u202B" + line + "\u202C",
-                width - sz,
+                x,
                 currentY,
                 sz,
                 lineHeight,

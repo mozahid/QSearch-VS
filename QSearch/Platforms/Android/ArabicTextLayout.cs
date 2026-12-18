@@ -20,19 +20,23 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
         using var paint = new global::Android.Text.TextPaint(global::Android.Graphics.PaintFlags.AntiAlias);
 
         var displayMetrics = context.Resources?.DisplayMetrics;
-        var scaledDensity = displayMetrics?.ScaledDensity ?? 1f;
         var density = displayMetrics?.Density ?? 1f;
 
-        paint.TextSize = (float)fontSize * scaledDensity;
+        paint.TextSize = (float)fontSize * density;
 
         paint.Color = global::Android.Graphics.Color.Black;
 
         // Use the same font as your MAUI Label when possible.
         if (!string.IsNullOrWhiteSpace(fontFamily))
         {
-            var typeface = global::Android.Graphics.Typeface.Create(
-                fontFamily,
-                global::Android.Graphics.TypefaceStyle.Normal);
+            var assetName = GetFontAssetName(fontFamily);
+            var typeface = assetName is null
+                ? global::Android.Graphics.Typeface.Create(
+                    fontFamily,
+                    global::Android.Graphics.TypefaceStyle.Normal)
+                : global::Android.Graphics.Typeface.CreateFromAsset(
+                    context.Assets,
+                    assetName);
 
             paint.SetTypeface(typeface);
         }
@@ -48,6 +52,8 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
             layout = global::Android.Text.StaticLayout.Builder
                 .Obtain(javaText, 0, text.Length, paint, widthPx)
                 .SetAlignment(global::Android.Text.Layout.Alignment.AlignNormal)
+                .SetTextDirection(
+                    global::Android.Text.TextDirectionHeuristics.FirststrongLtr)
                 .SetLineSpacing(0f, 1f)
                 .SetIncludePad(false)
                 .Build();
@@ -106,4 +112,17 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
             RowSpacing = 4
         };
     }
+
+    private static string? GetFontAssetName(string fontFamily) =>
+        fontFamily.Trim() switch
+        {
+            "NotoArabic" => "NotoNaskhArabic-Regular.ttf",
+            "Lateef" => "Lateef-Bold.ttf",
+            "IndoPak" => "IndoPak.ttf",
+            "Qalam" or "AlQalam" => "AlQalam.ttf",
+            "MeQuran" => "MeQuran.ttf",
+            "Uthmani" or "hafs" => "hafs.ttf",
+            "Urdu" => "NotoNastaliqUrdu-VariableFont_wght.ttf",
+            _ => null
+        };
 }

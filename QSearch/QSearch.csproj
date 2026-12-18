@@ -55,6 +55,7 @@
 		<EnableCodeSigning>true</EnableCodeSigning>
 		<CodesignRequireProvisioningProfile>true</CodesignRequireProvisioningProfile>
 		<DisableCodesignVerification>true</DisableCodesignVerification>
+		<CodesignEntitlements>Platforms\iOS\Entitlement.Debug.plist</CodesignEntitlements>
 		<MtouchLink>SdkOnly</MtouchLink>
 		<RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
 	</PropertyGroup>

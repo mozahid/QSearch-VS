@@ -132,7 +132,7 @@ public class VerseTextView : GraphicsView
 
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Start;
-#if WINDOWS || IOS || MACCATALYST
+#if WINDOWS || IOS || MACCATALYST || ANDROID
         // The drawable supplies the RTL paragraph direction. Keeping the WinUI
         // host LTR prevents Windows from mirroring the GraphicsView surface.
         FlowDirection = FlowDirection.LeftToRight;
@@ -144,7 +144,7 @@ public class VerseTextView : GraphicsView
     {   
         base.OnHandlerChanged();
 
-#if WINDOWS || IOS || MACCATALYST
+#if WINDOWS || IOS || MACCATALYST || ANDROID    
         // Do not let WinUI mirror the custom drawing surface. The Windows
         // drawable applies RTL text direction and right alignment itself.
         FlowDirection = FlowDirection.LeftToRight;
@@ -220,8 +220,6 @@ public class VerseTextView : GraphicsView
         var control = (VerseTextView)bindable;
         control._drawnContentWidth = double.NaN;
         control._drawnContentHeight = 0;
-        //control.SetDrawable();
-        //control.InvalidateMeasure();
         control.Invalidate();
     }
 
