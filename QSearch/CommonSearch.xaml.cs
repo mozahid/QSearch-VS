@@ -5,13 +5,12 @@ using System.Text.RegularExpressions;
 
 namespace QSearch;
 
-[QueryProperty(nameof(item), "item")]
+[QueryProperty(nameof(Item), "item")]
 public partial class CommonSearch : ContentPage
 {
-	public string item{get;set;}
 	 QuranDB dB;
 	 List<Verse> Verses = new List<Verse>();
-    Progress progress;
+    readonly Progress progress;
 	public int selectedLanguage = 1;
 	public CommonSearch()
 	{
@@ -27,7 +26,7 @@ public partial class CommonSearch : ContentPage
 		this.Loaded += 	Form_Loaded;
 	}   
 	public static readonly BindableProperty ItemProperty = 
-	BindableProperty.Create("Item", typeof(string), typeof(CommonSearch));
+	BindableProperty.Create(nameof(Item), typeof(string), typeof(CommonSearch));
 
 	public string Item
 	{
@@ -40,7 +39,6 @@ public partial class CommonSearch : ContentPage
     } 
 	private async Task DisplayVerses()
 	{
-		var screenHeight = DeviceDisplay.MainDisplayInfo.Height / DeviceDisplay.MainDisplayInfo.Density;
         lstView.IsVisible = true;
 		// string integer_pattern = @"\d+";
 		progress.ShowProgress();
@@ -102,7 +100,7 @@ public partial class CommonSearch : ContentPage
 				this.Title = "Prophet Duas in the Quran";
 				lblPreface.Text = "These are the duas (supplications) made by the Prophets mentioned in the Quran. They cover a wide range of themes, including seeking forgiveness, asking for guidance, protection from harm, and expressing gratitude. Each dua reflects the unique circumstances and challenges faced by the Prophets, as well as their deep connection with Allah." ;
 				var _duas = await dB.GetVerseRef("Dua");
-				int _vcount = 0;
+				int _vcount = 1;
 				foreach(var dua in _duas)
 				{
 					switch(selectedLanguage)
@@ -126,13 +124,6 @@ public partial class CommonSearch : ContentPage
 							_v.verse_arabic_end = "۩";
 							_v.showSujood = true;
 						}
-						///remove integer numbers
-						// string result = Regex.Replace(_v.verse_arabic, integer_pattern, match => 
-						// {
-						// 	string number = match.Value;
-						// 	_v.verse_arabic_number = Convert.ToInt32(number);
-						// 	return number;
-						// });
 						// combine multiple verses as one unit
 						if (v.Count > 1)
 						{

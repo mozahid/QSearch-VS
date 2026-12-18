@@ -36,6 +36,16 @@
             "preLaunchTask": "maui: Build"
         },
         {
+            "name": ".NET MAUI - Mac Catalyst",
+            "type": "maui",
+            "request": "launch",
+            "project": "${workspaceFolder}/QSearch.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net11.0-maccatalyst",
+            "device": "maccatalyst-local",
+            "preLaunchTask": "maui: Build"
+        },
+        {
             "name": ".NET MAUI",
             "type": "maui",
             "request": "launch",

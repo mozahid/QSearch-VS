@@ -83,7 +83,7 @@
             </FlexLayout>
             <Grid x:Name="gridMain" 
                 HorizontalOptions="Fill" 
-                VerticalOptions="Start"
+                VerticalOptions="Fill"
                 Grid.Row="2">
                 <ActivityIndicator 
                     x:Name="progInd"
@@ -94,7 +94,8 @@
                     VerticalOptions="Center" />   
                 <CollectionView 
                     x:Name="lstView"
-                    HorizontalOptions="Center"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
                     Margin="3"
                     RemainingItemsThreshold="10"
                     VerticalScrollBarVisibility="Always">
@@ -157,7 +158,7 @@
                                                     </Label.FormattedText>
                                                 </Label>                    
                                                 <Label
-                                                    FontSize="Small"
+                                                    FontSize="Micro"
                                                     FontFamily="NotoArabic"
                                                     TextColor="SlateBlue"
                                                     FontAttributes="Bold"
@@ -229,7 +230,7 @@
                                                         </Label.FormattedText>
                                                     </Label> 
                                                     <Label 
-                                                        FontSize="Small"
+                                                        FontSize="10"
                                                         TextColor="SlateBlue"
                                                         Grid.Row="3"
                                                         Grid.Column="0"
@@ -252,7 +253,7 @@
                                                         <Label.FormattedText>
                                                             <FormattedString>
                                                                     <Span Text="Chapter # - " FontSize="Micro" />
-                                                                    <Span Text="{Binding chapter_number}" FontSize="Small" FontAttributes="Bold" />
+                                                                    <Span Text="{Binding chapter_number}" FontSize="Micro" FontAttributes="Bold" />
                                                             </FormattedString>
                                                         </Label.FormattedText>
                                                     </Label>
