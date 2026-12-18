@@ -132,7 +132,7 @@ public class VerseTextView : GraphicsView
 
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Start;
-#if WINDOWS
+#if WINDOWS || IOS || MACCATALYST
         // The drawable supplies the RTL paragraph direction. Keeping the WinUI
         // host LTR prevents Windows from mirroring the GraphicsView surface.
         FlowDirection = FlowDirection.LeftToRight;
@@ -141,13 +141,15 @@ public class VerseTextView : GraphicsView
 #endif
     }
     protected override void OnHandlerChanged()
-    {
+    {   
         base.OnHandlerChanged();
 
-#if WINDOWS
+#if WINDOWS || IOS || MACCATALYST
         // Do not let WinUI mirror the custom drawing surface. The Windows
         // drawable applies RTL text direction and right alignment itself.
         FlowDirection = FlowDirection.LeftToRight;
+#else
+        FlowDirection = FlowDirection.RightToLeft;
 #endif
         _arabicTextLayout = Handler?.MauiContext?.Services.GetService<IArabicTextLayout>();
         _fontRegistrar = Handler?.MauiContext?.Services.GetService<IFontRegistrar>();

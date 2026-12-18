@@ -8,6 +8,9 @@
             "name": ".NET MAUI - iOS",
             "type": "maui",
             "request": "launch",
+            "project": "${workspaceFolder}/QSearch.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net11.0-ios",
             "preLaunchTask": "maui: Build"
         },
 
@@ -15,19 +18,30 @@
             "name": ".NET MAUI - Android Tablet",
             "type": "maui",
             "request": "launch",
-            "preLaunchTask": "android tablet"
+            "project": "${workspaceFolder}/QSearch.csproj",
+            "configuration": "Release",
+            "targetFramework": "net11.0-android",
+            "device": "P10V04011625093326",
+            "preLaunchTask": "maui: Build"
         },
         {
             "name": ".NET MAUI - Android Simulator",
             "type": "maui",
             "request": "launch",
-            "preLaunchTask": "android simulator"
+            "project": "${workspaceFolder}/QSearch.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net11.0-android",
+            "device": "emulator-5554",
+            "preLaunchTask": "maui: Build"
         },
         {
-                "name": ".NET MAUI",
-                "type": "maui",
-                "request": "launch",
-                "preLaunchTask": "maui: Build"
+            "name": ".NET MAUI",
+            "type": "maui",
+            "request": "launch",
+            "project": "${workspaceFolder}/QSearch.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net11.0-ios",
+            "preLaunchTask": "maui: Build"
         }        
     ]
 }

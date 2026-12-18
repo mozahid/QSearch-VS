@@ -27,7 +27,9 @@ public sealed class ArabicTextLayout : global::QSearch.IArabicTextLayout
 			new NSRange(0, text.Length));
 
 		using var paragraphStyle = new NSMutableParagraphStyle();
-		paragraphStyle.BaseWritingDirection = NSWritingDirection.RightToLeft;
+		//paragraphStyle.BaseWritingDirection = NSWritingDirection.RightToLeft;
+		/// NET 11 is LTR
+		paragraphStyle.BaseWritingDirection = NSWritingDirection.LeftToRight;
 		paragraphStyle.Alignment = UITextAlignment.Right;
 
 		attributedString.AddAttribute(

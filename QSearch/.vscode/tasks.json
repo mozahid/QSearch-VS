@@ -2,38 +2,6 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "android tablet",
-      "type": "shell",
-      "command": "dotnet",
-      "args": [
-        "build",
-        "-t:Run",
-        "-f",
-        "net10.0-android",
-        "-c",
-        "Release",
-        "-p:AdbTarget=-s P10V04011625093326"
-      ],
-      "group": "build",
-      "problemMatcher": []
-    },
-        {
-      "label": "android simulator",
-      "type": "shell",
-      "command": "dotnet",
-      "args": [
-        "build",
-        "-t:Run",
-        "-f",
-        "net10.0-android",
-        "-c",
-        "Debug",
-        "-p:AdbTarget=-s emulator-5554"
-      ],
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
 			"type": "dotnet",
 			"task": "build ${file}",
 			"file": "${file}",

@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net7.0-windows10.0.19041.0</TargetFrameworks>
+		<TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
-		<!-- <TargetFrameworks>$(TargetFrameworks);net7.0-tizen</TargetFrameworks> -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net11.0-tizen</TargetFrameworks> -->
 		<OutputType>Exe</OutputType>
 		<RootNamespace>QSearch</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -21,25 +21,28 @@
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>7.0.5</ApplicationDisplayVersion>
-		<ApplicationVersion>27.0.5</ApplicationVersion>
+		<ApplicationVersion>28</ApplicationVersion>
 		<!-- Android Only-->
 		<!-- MacCatalyst version for prod 26.0, and here 15.0-->
 		<AndroidVersionCode>51</AndroidVersionCode>
 		<UseMaterial3>true</UseMaterial3>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">26.0</SupportedOSPlatformVersion>
 		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>-->
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|net10.0-android|AnyCPU' ">
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<PublishReadyToRun>false</PublishReadyToRun>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|net11.0-android|AnyCPU' ">
 	  <DebugType>portable</DebugType>
 	  <Optimize>false</Optimize>
 	  <WarningLevel>4</WarningLevel>
-	  <RuntimeIdentifiers Condition="$(TargetFramework.Contains('-android'))">android-arm64;android-arm;android-x64;android-x86</RuntimeIdentifiers>
+	  <RuntimeIdentifiers Condition="$(TargetFramework.Contains('-android'))">android-arm64;android-arm</RuntimeIdentifiers>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-ios|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-ios|AnyCPU'">
 	  <CreatePackage>false</CreatePackage>
 	  <CodesignProvision>Automatic</CodesignProvision>
 	  <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
@@ -47,21 +50,19 @@
 	  <MtouchOptimizePNGs>true</MtouchOptimizePNGs>
 	  <MtouchInterpreter>all</MtouchInterpreter>
 	  <MtouchLink>SdkOnly</MtouchLink>
-	  <PublishTrimmed>true</PublishTrimmed>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-ios|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-ios|AnyCPU'">
 		<EnableCodeSigning>true</EnableCodeSigning>
 		<CodesignRequireProvisioningProfile>true</CodesignRequireProvisioningProfile>
 		<DisableCodesignVerification>true</DisableCodesignVerification>
 		<MtouchLink>SdkOnly</MtouchLink>
-		<PublishTrimmed>true</PublishTrimmed>
-		<RuntimeIdentifier>iossimulator-x64</RuntimeIdentifier>
+		<RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-maccatalyst|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-maccatalyst|AnyCPU'">
 		<DisableCodesignVerification>true</DisableCodesignVerification>
 		<MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-maccatalyst|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-maccatalyst|AnyCPU'">
 	  	<MtouchLink>SdkOnly</MtouchLink>
 		<EnableCodeSigning>True</EnableCodeSigning>
   		<EnablePackageSigning>true</EnablePackageSigning>
@@ -74,16 +75,16 @@
 		<RuntimeIdentifiers>maccatalyst-arm64</RuntimeIdentifiers>
     	<RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-maccatalyst'
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-maccatalyst'
                       and '$(RuntimeIdentifier)' == 'maccatalyst-arm64'
                       and '$(Configuration)' == 'Release'">
 		<MtouchInterpreter>-all,MyAssembly</MtouchInterpreter>
 	</PropertyGroup>
-	<Target Name="ClearQuarantineAttributes" BeforeTargets="_CodesignAppBundle" Condition="'$(TargetFramework)' == 'net10.0-maccatalyst' ">
+	<Target Name="ClearQuarantineAttributes" BeforeTargets="_CodesignAppBundle" Condition="'$(TargetFramework)' == 'net11.0-maccatalyst' ">
 		<Exec Command="xattr -rd com.apple.quarantine &quot;$(AppBundleDir)&quot; || true" />
 	</Target>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-android|AnyCPU'">
 	  <AndroidSigningKeyStore>/Users/MZee/Library/Developer/Xamarin/Keystore/MyQSearch/MyQSearch.keystore</AndroidSigningKeyStore>
 	  <AndroidSigningKeyAlias>myqsearch</AndroidSigningKeyAlias>
 	  <AndroidEnableSGenConcurrent>false</AndroidEnableSGenConcurrent>
@@ -101,21 +102,23 @@
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);IDE1006</NoWarn>
 	</PropertyGroup>
-	<!-- <PropertyGroup Condition="'$(TargetFramework)'=='net8.0-maccatalyst'">
-	<ApplicationTitle>Your App Name</ApplicationTitle>
-	<RuntimeIdentifier>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifier>
-	</PropertyGroup> -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common.Java8" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel.Ktx" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx" Version="2.9.4" />
-	  <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.3.3" />
+	<PropertyGroup>
+		<AndroidSdkDirectory>
+		$(HOME)/Library/Android/sdk
+		</AndroidSdkDirectory>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
+	  <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.7.0" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common.Java8" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel.Ktx" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx" Version="2.11.1" />
+	  <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.5.0.1" />
 	</ItemGroup>
 	<ItemGroup>
 	  <MauiImage Remove="Resources\Images\tick_mark.svg" />
@@ -130,11 +133,11 @@
 		<MauiAsset Update="Resources\Raw\quranic_border_4.png" LogicalName="quranic_border_4_raw.png" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.Maui" Version="13.0.0" />
-		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-		<PackageReference Include="Sentry.Maui" Version="5.16.2" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.10" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.10" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Sentry.Maui" Version="7.1.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 		<!-- for non encrypted databases -->
 		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
 		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
